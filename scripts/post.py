@@ -11,7 +11,7 @@ Valfria:
   IMAGE_BASE_URL    – publik bas-URL för bilderna. Standard: raw.githubusercontent.com för repot
   GRAPH_HOST        – standard https://graph.instagram.com (sätt https://graph.facebook.com
                       om du använder Facebook-inloggning i stället)
-  GRAPH_VERSION     – standard v21.0
+  GRAPH_VERSION     – standard v25.0
   DRY_RUN=1         – visar vad som skulle postas utan att posta
 """
 import json
@@ -26,7 +26,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 QUEUE = os.path.join(ROOT, "posts", "queue.json")
 
 GRAPH_HOST = os.environ.get("GRAPH_HOST", "https://graph.instagram.com").rstrip("/")
-GRAPH_VERSION = os.environ.get("GRAPH_VERSION", "v21.0")
+GRAPH_VERSION = os.environ.get("GRAPH_VERSION", "v25.0")
 API = f"{GRAPH_HOST}/{GRAPH_VERSION}"
 DRY_RUN = os.environ.get("DRY_RUN", "").lower() in ("1", "true", "yes")
 
