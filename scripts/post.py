@@ -109,6 +109,10 @@ def main():
         print("Bildtext:\n" + post["caption"])
         return
 
+    if not os.environ.get("IG_USER_ID") or not os.environ.get("IG_ACCESS_TOKEN"):
+        print("IG_USER_ID/IG_ACCESS_TOKEN saknas ännu – hoppar över (lägg in dem under Settings → Secrets).")
+        return
+
     media_id = publish(post)
     post["posted_at"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
     post["media_id"] = media_id
