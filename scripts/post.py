@@ -74,20 +74,26 @@ def api(method, path, **params):
 def publish(post):
     user_id = os.environ["IG_USER_ID"]
     token = os.environ["IG_ACCESS_TOKEN"]
-    image_url = f"{image_base_url()}/{post['image']}"
-
-    # 1. Skapa media-container
-    container = api("POST", f"{user_id}/media", image_url=image_url,
-                    caption=post["caption"], access_token=token)
+    if post.get("video"):
+        media_url = f"{image_base_url()}/{post['video']}"
+        container = api("POST", f"{user_id}/media", media_type="REELS", video_url=media_url,
+                        share_to_feed="true", caption=post["caption"], access_token=token)
+        tries = 72  # video tar längre tid (upp till 6 min)
+    else:
+        media_url = f"{image_base_url()}/{post['image']}"
+        container = api("POST", f"{user_id}/media", image_url=media_url,
+                        caption=post["caption"], access_token=token)
+        tries = 30
+    image_url = media_url
     cid = container["id"]
 
-    # 2. Vänta tills Instagram har hämtat bilden
-    for _ in range(30):
+    # 2. Vänta tills Instagram har hämtat och bearbetat mediet
+    for _ in range(tries):
         status = api("GET", cid, fields="status_code", access_token=token).get("status_code")
         if status == "FINISHED":
             break
         if status in ("ERROR", "EXPIRED"):
-            sys.exit(f"Containern misslyckades: {status} (kolla att {image_url} är publik och en JPEG)")
+            sys.exit(f"Containern misslyckades: {status} (kolla att {image_url} är publik och har rätt format)")
         time.sleep(5)
     else:
         sys.exit("Timeout: Instagram blev inte klar med bilden.")
@@ -105,10 +111,10 @@ def main():
         print(f"Inget godkänt inlägg i kön. ({waiting} opostade väntar på godkännande.)")
         return
 
-    print(f"Nästa inlägg: {post['id']} ({post['image']})")
+    print(f"Nästa inlägg: {post['id']} ({post.get('video') or post['image']})")
     if DRY_RUN:
         print("DRY_RUN – postar inte. Bild-URL skulle bli:",
-              f"{image_base_url()}/{post['image']}" if (os.environ.get("IMAGE_BASE_URL") or os.environ.get("GITHUB_REPOSITORY")) else "(okänd lokalt)")
+              f"{image_base_url()}/{post.get('video') or post['image']}" if (os.environ.get("IMAGE_BASE_URL") or os.environ.get("GITHUB_REPOSITORY")) else "(okänd lokalt)")
         print("Bildtext:\n" + post["caption"])
         return
 
