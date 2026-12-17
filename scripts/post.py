@@ -1,0 +1,120 @@
+"""
+Publicerar NÄSTA godkända inlägg i posts/queue.json till Instagram.
+
+Använder Instagram API med Instagram-inloggning (graph.instagram.com),
+som kräver ett Business- eller Creator-konto men ingen Facebook-sida.
+
+Miljövariabler (läggs som GitHub Secrets):
+  IG_USER_ID        – ditt Instagram-användar-ID från Meta-appen
+  IG_ACCESS_TOKEN   – långlivad åtkomstnyckel (gäller ~60 dagar)
+Valfria:
+  IMAGE_BASE_URL    – publik bas-URL för bilderna. Standard: raw.githubusercontent.com för repot
+  GRAPH_HOST        – standard https://graph.instagram.com (sätt https://graph.facebook.com
+                      om du använder Facebook-inloggning i stället)
+  GRAPH_VERSION     – standard v21.0
+  DRY_RUN=1         – visar vad som skulle postas utan att posta
+"""
+import json
+import os
+import sys
+import time
+from datetime import datetime, timezone
+
+import requests
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+QUEUE = os.path.join(ROOT, "posts", "queue.json")
+
+GRAPH_HOST = os.environ.get("GRAPH_HOST", "https://graph.instagram.com").rstrip("/")
+GRAPH_VERSION = os.environ.get("GRAPH_VERSION", "v21.0")
+API = f"{GRAPH_HOST}/{GRAPH_VERSION}"
+DRY_RUN = os.environ.get("DRY_RUN", "").lower() in ("1", "true", "yes")
+
+
+def image_base_url():
+    base = os.environ.get("IMAGE_BASE_URL")
+    if base:
+        return base.rstrip("/")
+    repo = os.environ.get("GITHUB_REPOSITORY")
+    branch = os.environ.get("GITHUB_REF_NAME", "main")
+    if not repo:
+        sys.exit("Sätt IMAGE_BASE_URL (eller kör i GitHub Actions).")
+    return f"https://raw.githubusercontent.com/{repo}/{branch}"
+
+
+def load_queue():
+    with open(QUEUE, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def save_queue(queue):
+    with open(QUEUE, "w", encoding="utf-8") as f:
+        json.dump(queue, f, ensure_ascii=False, indent=2)
+        f.write("\n")
+
+
+def next_post(queue):
+    for p in queue:
+        if p.get("approved") and not p.get("posted_at"):
+            return p
+    return None
+
+
+def api(method, path, **params):
+    r = requests.request(method, f"{API}/{path}", params=params, timeout=60)
+    data = r.json() if r.content else {}
+    if r.status_code >= 400 or "error" in data:
+        sys.exit(f"API-fel ({r.status_code}) på {path}: {json.dumps(data, ensure_ascii=False)}")
+    return data
+
+
+def publish(post):
+    user_id = os.environ["IG_USER_ID"]
+    token = os.environ["IG_ACCESS_TOKEN"]
+    image_url = f"{image_base_url()}/{post['image']}"
+
+    # 1. Skapa media-container
+    container = api("POST", f"{user_id}/media", image_url=image_url,
+                    caption=post["caption"], access_token=token)
+    cid = container["id"]
+
+    # 2. Vänta tills Instagram har hämtat bilden
+    for _ in range(30):
+        status = api("GET", cid, fields="status_code", access_token=token).get("status_code")
+        if status == "FINISHED":
+            break
+        if status in ("ERROR", "EXPIRED"):
+            sys.exit(f"Containern misslyckades: {status} (kolla att {image_url} är publik och en JPEG)")
+        time.sleep(5)
+    else:
+        sys.exit("Timeout: Instagram blev inte klar med bilden.")
+
+    # 3. Publicera
+    result = api("POST", f"{user_id}/media_publish", creation_id=cid, access_token=token)
+    return result["id"]
+
+
+def main():
+    queue = load_queue()
+    post = next_post(queue)
+    if not post:
+        waiting = sum(1 for p in queue if not p.get("posted_at"))
+        print(f"Inget godkänt inlägg i kön. ({waiting} opostade väntar på godkännande.)")
+        return
+
+    print(f"Nästa inlägg: {post['id']} ({post['image']})")
+    if DRY_RUN:
+        print("DRY_RUN – postar inte. Bild-URL skulle bli:",
+              f"{image_base_url()}/{post['image']}" if (os.environ.get("IMAGE_BASE_URL") or os.environ.get("GITHUB_REPOSITORY")) else "(okänd lokalt)")
+        print("Bildtext:\n" + post["caption"])
+        return
+
+    media_id = publish(post)
+    post["posted_at"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    post["media_id"] = media_id
+    save_queue(queue)
+    print(f"Publicerat! media_id={media_id}")
+
+
+if __name__ == "__main__":
+    main()

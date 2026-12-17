@@ -1,0 +1,51 @@
+name: Posta på Instagram
+
+on:
+  schedule:
+    # Tider i UTC. Vintertid (CET): 08:00, 12:00, 16:00, 20:00 svensk tid.
+    # Sommartid (CEST) blir det en timme senare – ändra till 6, 10, 14, 18 om du vill ha samma klocktider.
+    - cron: "0 7 * * *"
+    - cron: "0 11 * * *"
+    - cron: "0 15 * * *"
+    - cron: "0 19 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Testa utan att posta (true/false)"
+        default: "true"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: instagram-post
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install requests
+
+      - name: Posta nästa godkända inlägg
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
+        run: python scripts/post.py
+
+      - name: Spara att inlägget är postat
+        run: |
+          if ! git diff --quiet posts/queue.json; then
+            git config user.name "instagram-bot"
+            git config user.email "instagram-bot@users.noreply.github.com"
+            git add posts/queue.json
+            git commit -m "Postat på Instagram"
+            git push
+          fi
