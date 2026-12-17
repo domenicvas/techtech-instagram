@@ -25,7 +25,10 @@ import requests
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 QUEUE = os.path.join(ROOT, "posts", "queue.json")
 
-GRAPH_HOST = os.environ.get("GRAPH_HOST", "https://graph.instagram.com").rstrip("/")
+_TOKEN = os.environ.get("IG_ACCESS_TOKEN", "")
+# Instagram-inloggningsnycklar börjar med "IG", Facebook/Unified-nycklar ("EAA...") går via graph.facebook.com
+_DEFAULT_HOST = "https://graph.instagram.com" if _TOKEN.startswith("IG") else "https://graph.facebook.com"
+GRAPH_HOST = (os.environ.get("GRAPH_HOST") or _DEFAULT_HOST).rstrip("/")
 GRAPH_VERSION = os.environ.get("GRAPH_VERSION", "v25.0")
 API = f"{GRAPH_HOST}/{GRAPH_VERSION}"
 DRY_RUN = os.environ.get("DRY_RUN", "").lower() in ("1", "true", "yes")
