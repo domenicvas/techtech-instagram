@@ -38,11 +38,18 @@ THEMES = {
     "peach": dict(bg="#FFD9C2", ink="#2A120A", muted="#7A4A36", accent="#FF5A36", chip_ink="#FFFFFF"),
     "sky": dict(bg="#9AD8FF", ink="#04243A", muted="#2E5D7D", accent="#04243A", chip_ink="#9AD8FF"),
     "orange": dict(bg="#FF7A1A", ink="#1A0A00", muted="#5E2A00", accent="#FFFFFF", chip_ink="#FF7A1A"),
+    # Nya (vecka 2)
+    "neon": dict(bg="#0A0B0D", ink="#FFFFFF", muted="#9AA0A8", accent="#8CFF3F", chip_ink="#0A0B0D"),  # varumärket
+    "acid": dict(bg="#8CFF3F", ink="#0A0B0D", muted="#2F5A12", accent="#0A0B0D", chip_ink="#8CFF3F"),
+    "flamingo": dict(bg="#FF4F8B", ink="#FFFFFF", muted="#FFE0EC", accent="#FFF35C", chip_ink="#7A0F35"),
+    "lemon": dict(bg="#FFF35C", ink="#1A1A00", muted="#5C5A1A", accent="#5B2EFF", chip_ink="#FFFFFF"),
+    "ocean": dict(bg="#0B3D91", ink="#FFFFFF", muted="#BFD3FF", accent="#7FF0C8", chip_ink="#0B3D91"),
+    "lavender": dict(bg="#C9B6FF", ink="#1E0B4D", muted="#4B3A7D", accent="#1E0B4D", chip_ink="#C9B6FF"),
+    "forest": dict(bg="#0F5132", ink="#F4F1EA", muted="#B7D8C4", accent="#D7F75B", chip_ink="#0F5132"),
 }
 
-# Färger per dag (4 inlägg/dag). Varierar varje dag – dag 3 är en lugnare "klassisk" dag.
-# Byt gärna ordning/kombinationer varje ny vecka så att flödet inte upprepar sig.
-DAY_THEMES = [
+# Färger per dag, vecka 1 (4 bildinlägg/dag). Dag 3 var den lugnare "klassiska" dagen.
+DAY_THEMES_V1 = [
     ["coral", "night", "lime", "grape"],
     ["sun", "cherry", "mint", "night"],
     ["light", "dark", "blue", "dark"],
@@ -52,10 +59,23 @@ DAY_THEMES = [
     ["sky", "coral", "teal", "sun"],
 ]
 
+# Färger per dag, vecka 2 (3 bildinlägg/dag + 1 reel). Ny kombination – dag 11 är veckans enda lugna "klassiska" dag.
+# Byt ordning/kombinationer varje ny vecka så att flödet inte upprepar sig.
+DAY_THEMES = [
+    ["neon", "flamingo", "lemon"],
+    ["ocean", "acid", "peach"],
+    ["grape", "sun", "forest"],
+    ["light", "blue", "dark"],
+    ["bubblegum", "teal", "lavender"],
+    ["cherry", "mint", "night"],
+    ["forest", "coral", "neon"],
+]
 
-def theme_for(i):
-    day = DAY_THEMES[((i - 1) // 4) % len(DAY_THEMES)]
-    return day[(i - 1) % 4]
+
+def theme_for(i, day_themes=None, per_day=4):
+    day_themes = day_themes or DAY_THEMES_V1
+    day = day_themes[((i - 1) // per_day) % len(day_themes)]
+    return day[(i - 1) % per_day]
 
 
 # True = allt postas automatiskt. Sätt "approved": false på ett enskilt inlägg i queue.json för att stoppa just det.
@@ -147,6 +167,88 @@ POSTS = [
     dict(kind="offer", label="REDO?", kicker="Din nya hemsida\nkan vara live", price="inom 48 h", sub="enklare sajter, när materialet är klart",
          items=[], caption="Beskriv din idé idag – så kan du ha en ny hemsida innan veckan är slut."),
 ]
+
+# ---------------------------------------------------------------------------
+# VECKA 2 – 21 bildinlägg (7 dagar x 3) + 7 reels (1/dag, kl. 16)
+# ---------------------------------------------------------------------------
+POSTS_V2 = [
+    # Dag 8
+    dict(kind="list", label="TIPS", title="Så skriver du en rubrik som säljer", numbered=True,
+         items=["Säg vad du gör", "Säg var du finns", "Säg varför just du"],
+         caption="Rubriken är det första besökaren läser. Gör den konkret – ”Elektriker i Göteborg” säger mer än ”Välkommen!”."),
+    dict(kind="statement", label="MYT", title="”Hemsidor är bara för stora företag.”", sub="Fel. En enkel, tydlig sajt visar att du finns på riktigt – oavsett storlek.",
+         caption="Just för småföretag gör en hemsida stor skillnad. Den jobbar för dig även när du själv är ute på jobb."),
+    dict(kind="offer", label="DRIFT", kicker="Slipp tekniken", price="249 kr/mån", sub="valfritt, exkl. moms",
+         items=["Hosting", "Teknisk förvaltning", "Mindre ändringar", "Support"],
+         caption="Driften är helt valfri. Väljer du den tar vi hand om hosting, teknik, mindre ändringar och support – för 249 kr/mån (exkl. moms)."),
+    # Dag 9
+    dict(kind="list", label="VECKANS UTMANING", title="Googla ditt eget företag idag", check=True,
+         items=["Hittar du dig själv?", "Stämmer nummer och öppettider?", "Ser det proffsigt ut?"],
+         caption="Gör som dina kunder: sök på ditt företagsnamn. Det du ser är det de ser."),
+    dict(kind="statement", label="FRÅGA & SVAR", title="Behöver jag kunna något om webb?", sub="Nej. Du berättar om ditt företag – vi tar hand om design, teknik och publicering.",
+         caption="Du är expert på ditt jobb. Vi är det på hemsidor. Det räcker gott så."),
+    dict(kind="statement", label="OM OSS", title="Vi är Tech & Tech från Göteborg.", sub="Vi bygger moderna hemsidor åt småföretag – till fast pris.",
+         caption="Hej! Vi hjälper småföretag att synas med snygga, mobilanpassade hemsidor. Hör av dig om du vill veta mer."),
+    # Dag 10
+    dict(kind="list", label="DOMÄNTIPS", title="Så väljer du en bra domän", check=True,
+         items=["Kort och lätt att stava", "Gärna .se för svenska kunder", "Undvik bindestreck och siffror"],
+         caption="Domänen ska vara lätt att säga i telefon. Domän upp till 250 kr ingår första året när vi bygger din sajt."),
+    dict(kind="statement", label="TANKE", title="Om kunden måste leta, ringer de någon annan.", sub="Tydlighet slår snygga effekter. Varje gång.",
+         caption="Den bästa hemsidan är den där besökaren direkt fattar vad du gör och hur man når dig."),
+    dict(kind="offer", label="KONTAKT", kicker="Hellre prata än\nfylla i formulär?", price="Ring oss", sub="070-510 27 47 · support@techtech.se",
+         items=[], caption="Vissa vill skriva, andra vill prata. Båda funkar – ring, mejla eller beskriv din idé på techtech.se."),
+    # Dag 11
+    dict(kind="list", label="TIPS", title="Gör det lätt att boka dig", numbered=True,
+         items=["Visa dina tjänster tydligt", "En knapp: Boka eller Kontakta", "Svara på vanliga frågor direkt"],
+         caption="Varje extra klick är ett tillfälle för kunden att ge upp. Gör vägen till dig kort."),
+    dict(kind="statement", label="FRÅGA & SVAR", title="Vad är grundläggande SEO-struktur?", sub="Tydliga sidtitlar, rubriker och beskrivningar – så att Google förstår vad du gör.",
+         caption="Det ingår när vi bygger din sajt. En bra grund att stå på när du vill synas på Google."),
+    dict(kind="statement", label="SÅ FUNKAR DET", title="Fast pris. Betallänk. Klart.", sub="Inga timmar som tickar – du vet vad det kostar innan vi börjar.",
+         caption="Premium hemsida för 6 499 kr exkl. moms. Du får en betallänk, vi bygger. Enkelt."),
+    # Dag 12
+    dict(kind="list", label="OM OSS-SIDAN", title="Skriv om dig själv – 3 meningar räcker", numbered=True,
+         items=["Vem är du?", "Vad är du bäst på?", "Varför ska kunden välja dig?"],
+         caption="Du behöver ingen lång historia. Tre ärliga meningar bygger mer förtroende än en hel sida floskler."),
+    dict(kind="statement", label="TANKE", title="Mobilen först. Datorn sen.", sub="Många ser din sajt i handen – därför bygger vi mobilanpassat från start.",
+         caption="Läsbar text, stora knappar och ett nummer man kan trycka på. Det är grunden i allt vi bygger."),
+    dict(kind="statement", label="FRÅGA & SVAR", title="Får jag hjälp efter lansering?", sub="Ja – enkel vägledning ingår. Vill du ha mer finns drift med support för 249 kr/mån.",
+         caption="Vi släpper inte taget när sajten är live. Du väljer själv hur mycket hjälp du vill ha."),
+    # Dag 13
+    dict(kind="list", label="CHECKLISTA", title="Innan du byter hemsida – fråga dig", check=True,
+         items=["Vad ska besökaren göra?", "Vilka tjänster är viktigast?", "Vilka bilder har du redan?"],
+         caption="Tre svar som gör hela bygget snabbare. Spara inlägget och fundera en kväll."),
+    dict(kind="statement", label="TIPS", title="Gör ditt nummer klickbart.", sub="I mobilen ska ett tryck räcka för att ringa dig.",
+         caption="Ett litet tekniskt val som gör det enklare för kunder att faktiskt höra av sig."),
+    dict(kind="statement", label="MYT", title="”Jag måste skriva alla texter själv.”", sub="Du berättar om ditt företag – vi går igenom mål och innehåll tillsammans innan något byggs.",
+         caption="Tomma sidan är jobbig. Därför börjar vi alltid med ett samtal om vad du vill få fram."),
+    # Dag 14
+    dict(kind="statement", label="TANKE", title="Ditt visitkort förtjänar en länk.", sub="Sätt hemsidans adress på kort, bil och skylt – där kunderna redan ser dig.",
+         caption="En egen domän ser proffsigt ut i alla sammanhang. Och den leder till en plats du själv äger."),
+    dict(kind="statement", label="DIN TUR", title="Ikväll är en bra kväll att beskriva din idé.", sub="Formuläret finns på techtech.se – vi hör av oss.",
+         caption="Du behöver inte ha allt klart. Börja med en beskrivning, så tar vi det därifrån."),
+    dict(kind="offer", label="ERBJUDANDE", kicker="Premium hemsida\nmed allt det viktiga", price="6 499 kr", sub="engångspris, exkl. moms",
+         items=["Mobilanpassad design", "Grundläggande SEO", "Företagsmejl & domän"],
+         caption="Fast pris och allt det viktigaste ingår. Enklare sajter kan vara klara inom 48 h när materialet är klart."),
+]
+
+TAGS_REEL = TAGS + " #reels"
+
+# Reels vecka 2 – filer skapas med tools/reel/make_reel_v2.py (video) och make_audio_v2.py (eget beat)
+REELS_V2 = [
+    "Ny hemsida på 48 timmar? ⏱️\n\nDet som brukar ta tid är texter, bilder och logga. Har du dem klara kan en enklare sajt vara live inom 48 h.\nPremium hemsida: 6 499 kr exkl. moms.",
+    "Vad gör ditt företag? Du har 5 sekunder. ⏳\n\nEn tydlig rubrik, en bild på ditt jobb och en knapp för att kontakta dig – mer behövs inte för ett bra första intryck.",
+    "Har du kollat din sajt i mobilen? 📱\n\nPyttesmå texter och knappar som missas kostar förfrågningar. Vi bygger mobilanpassat från start.\nPremium hemsida: 6 499 kr exkl. moms.",
+    "Vad får man för 6 499 kr? 👇\n\nMobilanpassad design, kontaktformulär, domän (upp till 250 kr år 1), grundläggande SEO-struktur, företagsmejl och publicering. Engångspris, exkl. moms.",
+    "Vem fixar sajten när något ska ändras? 🛠️\n\nMed valfri drift för 249 kr/mån (exkl. moms) får du hosting, teknisk förvaltning, mindre ändringar och support.",
+    "Kunderna hittar dig på Instagram. Sen då? 💬\n\nLåt länken i bio leda till en egen hemsida med dina tjänster, din info och ett enkelt sätt att nå dig.",
+    "Från idé till hemsida i 4 steg. 🚀\n\n1. Beskriv din idé\n2. Vi går igenom mål och innehåll\n3. Du får en betallänk\n4. Vi bygger och publicerar\nEnklare sajter inom 48 h när materialet är klart.",
+]
+
+WEEKS = {
+    # version: (inlägg, dagsfärger, bilder per dag, första dag, reel-texter)
+    "v1": (POSTS, DAY_THEMES_V1, 4, 1, []),
+    "v2": (POSTS_V2, DAY_THEMES, 3, 8, REELS_V2),
+}
 
 
 # ---------------------------------------------------------------------------
@@ -258,36 +360,60 @@ def render(p, theme_name, idx):
     return img
 
 
-def main():
+def main(version="v2"):
+    """Renderar bilderna för en vecka och APPENDAR nya poster till posts/queue.json.
+    Befintliga rader i kön lämnas exakt orörda (boten skriver posted_at i dem).
+    Per dag: bild 08, bild 12, reel 16, bild 20 (reel läggs bara till om videon finns)."""
+    posts, day_themes, per_day, first_day, reels = WEEKS[version]
     os.makedirs(IMG_DIR, exist_ok=True)
-    old = {}
+    queue = []
     if os.path.exists(QUEUE):
         with open(QUEUE, encoding="utf-8") as f:
-            old = {p["id"]: p for p in json.load(f)}
+            queue = json.load(f)
+    existing = {p["id"] for p in queue}
 
-    queue = []
-    for i, p in enumerate(POSTS, 1):
-        pid = f"v1-{i:02d}"
-        theme = theme_for(i)
-        img = render(p, theme, i)
+    new = []
+    for i, p in enumerate(posts, 1):
+        pid = f"{version}-{i:02d}"
+        theme = theme_for(i, day_themes, per_day)
         fname = f"{pid}.jpg"
-        img.save(os.path.join(IMG_DIR, fname), "JPEG", quality=92)
-        caption = f"{p['caption']}\n\n{CTA}\n\n{TAGS}"
-        prev = old.get(pid, {})
-        queue.append(dict(
-            id=pid,
-            day=(i - 1) // 4 + 1,
-            slot=["08:00", "12:00", "16:00", "20:00"][(i - 1) % 4],
-            image=f"posts/images/{fname}",
-            caption=caption,
-            approved=prev.get("approved", AUTO_APPROVE),
-            posted_at=prev.get("posted_at"),
-            media_id=prev.get("media_id"),
-        ))
+        render(p, theme, i).save(os.path.join(IMG_DIR, fname), "JPEG", quality=92)
+        new.append(dict(id=pid, image=f"posts/images/{fname}", caption=f"{p['caption']}\n\n{CTA}\n\n{TAGS}"))
+
+    added = 0
+    days = (len(posts) + per_day - 1) // per_day
+    slots = ["08:00", "12:00", "16:00", "20:00"]
+    for d in range(days):
+        day_items = new[d * per_day:(d + 1) * per_day]
+        if d < len(reels):
+            rid = f"reel-{version}-{d + 1:02d}"
+            video = f"posts/videos/{rid}.mp4"
+            if os.path.exists(os.path.join(ROOT, video)):
+                day_items.insert(2, dict(id=rid, image=f"posts/images/{rid}.jpg", video=video,
+                                         caption=f"{reels[d]}\n\n{CTA}\n\n{TAGS_REEL}"))
+        for k, it in enumerate(day_items):
+            if it["id"] in existing:
+                continue
+            entry = dict(id=it["id"], day=first_day + d, slot=slots[k % 4], image=it["image"])
+            if "video" in it:
+                entry["video"] = it["video"]
+            entry.update(caption=it["caption"], approved=AUTO_APPROVE, posted_at=None, media_id=None)
+            queue.append(entry)
+            added += 1
+
     with open(QUEUE, "w", encoding="utf-8") as f:
         json.dump(queue, f, ensure_ascii=False, indent=2)
-    print(f"{len(queue)} inlägg genererade -> {QUEUE}")
+        f.write("\n")
+    print(f"{added} nya inlägg tillagda ({version}) -> {QUEUE}")
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    if len(sys.argv) > 1 and sys.argv[1] == "preview":
+        ver = sys.argv[2] if len(sys.argv) > 2 else "v2"
+        posts, day_themes, per_day, _, _ = WEEKS[ver]
+        out = sys.argv[3] if len(sys.argv) > 3 else "."
+        for i, p in enumerate(posts, 1):
+            render(p, theme_for(i, day_themes, per_day), i).save(os.path.join(out, f"{ver}-{i:02d}.jpg"), quality=90)
+    else:
+        main(sys.argv[1] if len(sys.argv) > 1 else "v2")

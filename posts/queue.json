@@ -289,5 +289,292 @@
     "approved": true,
     "posted_at": null,
     "media_id": null
+  },
+  {
+    "id": "v2-01",
+    "day": 8,
+    "slot": "08:00",
+    "image": "posts/images/v2-01.jpg",
+    "caption": "Rubriken är det första besökaren läser. Gör den konkret – ”Elektriker i Göteborg” säger mer än ”Välkommen!”.\n\n👉 Beskriv din idé på techtech.se (länk i bio)\n\n#hemsida #webbdesign #småföretag #företagare #göteborg #egenföretagare #webbyrå #techtech",
+    "approved": true,
+    "posted_at": null,
+    "media_id": null
+  },
+  {
+    "id": "v2-02",
+    "day": 8,
+    "slot": "12:00",
+    "image": "posts/images/v2-02.jpg",
+    "caption": "Just för småföretag gör en hemsida stor skillnad. Den jobbar för dig även när du själv är ute på jobb.\n\n👉 Beskriv din idé på techtech.se (länk i bio)\n\n#hemsida #webbdesign #småföretag #företagare #göteborg #egenföretagare #webbyrå #techtech",
+    "approved": true,
+    "posted_at": null,
+    "media_id": null
+  },
+  {
+    "id": "reel-v2-01",
+    "day": 8,
+    "slot": "16:00",
+    "image": "posts/images/reel-v2-01.jpg",
+    "video": "posts/videos/reel-v2-01.mp4",
+    "caption": "Ny hemsida på 48 timmar? ⏱️\n\nDet som brukar ta tid är texter, bilder och logga. Har du dem klara kan en enklare sajt vara live inom 48 h.\nPremium hemsida: 6 499 kr exkl. moms.\n\n👉 Beskriv din idé på techtech.se (länk i bio)\n\n#hemsida #webbdesign #småföretag #företagare #göteborg #egenföretagare #webbyrå #techtech #reels",
+    "approved": true,
+    "posted_at": null,
+    "media_id": null
+  },
+  {
+    "id": "v2-03",
+    "day": 8,
+    "slot": "20:00",
+    "image": "posts/images/v2-03.jpg",
+    "caption": "Driften är helt valfri. Väljer du den tar vi hand om hosting, teknik, mindre ändringar och support – för 249 kr/mån (exkl. moms).\n\n👉 Beskriv din idé på techtech.se (länk i bio)\n\n#hemsida #webbdesign #småföretag #företagare #göteborg #egenföretagare #webbyrå #techtech",
+    "approved": true,
+    "posted_at": null,
+    "media_id": null
+  },
+  {
+    "id": "v2-04",
+    "day": 9,
+    "slot": "08:00",
+    "image": "posts/images/v2-04.jpg",
+    "caption": "Gör som dina kunder: sök på ditt företagsnamn. Det du ser är det de ser.\n\n👉 Beskriv din idé på techtech.se (länk i bio)\n\n#hemsida #webbdesign #småföretag #företagare #göteborg #egenföretagare #webbyrå #techtech",
+    "approved": true,
+    "posted_at": null,
+    "media_id": null
+  },
+  {
+    "id": "v2-05",
+    "day": 9,
+    "slot": "12:00",
+    "image": "posts/images/v2-05.jpg",
+    "caption": "Du är expert på ditt jobb. Vi är det på hemsidor. Det räcker gott så.\n\n👉 Beskriv din idé på techtech.se (länk i bio)\n\n#hemsida #webbdesign #småföretag #företagare #göteborg #egenföretagare #webbyrå #techtech",
+    "approved": true,
+    "posted_at": null,
+    "media_id": null
+  },
+  {
+    "id": "reel-v2-02",
+    "day": 9,
+    "slot": "16:00",
+    "image": "posts/images/reel-v2-02.jpg",
+    "video": "posts/videos/reel-v2-02.mp4",
+    "caption": "Vad gör ditt företag? Du har 5 sekunder. ⏳\n\nEn tydlig rubrik, en bild på ditt jobb och en knapp för att kontakta dig – mer behövs inte för ett bra första intryck.\n\n👉 Beskriv din idé på techtech.se (länk i bio)\n\n#hemsida #webbdesign #småföretag #företagare #göteborg #egenföretagare #webbyrå #techtech #reels",
+    "approved": true,
+    "posted_at": null,
+    "media_id": null
+  },
+  {
+    "id": "v2-06",
+    "day": 9,
+    "slot": "20:00",
+    "image": "posts/images/v2-06.jpg",
+    "caption": "Hej! Vi hjälper småföretag att synas med snygga, mobilanpassade hemsidor. Hör av dig om du vill veta mer.\n\n👉 Beskriv din idé på techtech.se (länk i bio)\n\n#hemsida #webbdesign #småföretag #företagare #göteborg #egenföretagare #webbyrå #techtech",
+    "approved": true,
+    "posted_at": null,
+    "media_id": null
+  },
+  {
+    "id": "v2-07",
+    "day": 10,
+    "slot": "08:00",
+    "image": "posts/images/v2-07.jpg",
+    "caption": "Domänen ska vara lätt att säga i telefon. Domän upp till 250 kr ingår första året när vi bygger din sajt.\n\n👉 Beskriv din idé på techtech.se (länk i bio)\n\n#hemsida #webbdesign #småföretag #företagare #göteborg #egenföretagare #webbyrå #techtech",
+    "approved": true,
+    "posted_at": null,
+    "media_id": null
+  },
+  {
+    "id": "v2-08",
+    "day": 10,
+    "slot": "12:00",
+    "image": "posts/images/v2-08.jpg",
+    "caption": "Den bästa hemsidan är den där besökaren direkt fattar vad du gör och hur man når dig.\n\n👉 Beskriv din idé på techtech.se (länk i bio)\n\n#hemsida #webbdesign #småföretag #företagare #göteborg #egenföretagare #webbyrå #techtech",
+    "approved": true,
+    "posted_at": null,
+    "media_id": null
+  },
+  {
+    "id": "reel-v2-03",
+    "day": 10,
+    "slot": "16:00",
+    "image": "posts/images/reel-v2-03.jpg",
+    "video": "posts/videos/reel-v2-03.mp4",
+    "caption": "Har du kollat din sajt i mobilen? 📱\n\nPyttesmå texter och knappar som missas kostar förfrågningar. Vi bygger mobilanpassat från start.\nPremium hemsida: 6 499 kr exkl. moms.\n\n👉 Beskriv din idé på techtech.se (länk i bio)\n\n#hemsida #webbdesign #småföretag #företagare #göteborg #egenföretagare #webbyrå #techtech #reels",
+    "approved": true,
+    "posted_at": null,
+    "media_id": null
+  },
+  {
+    "id": "v2-09",
+    "day": 10,
+    "slot": "20:00",
+    "image": "posts/images/v2-09.jpg",
+    "caption": "Vissa vill skriva, andra vill prata. Båda funkar – ring, mejla eller beskriv din idé på techtech.se.\n\n👉 Beskriv din idé på techtech.se (länk i bio)\n\n#hemsida #webbdesign #småföretag #företagare #göteborg #egenföretagare #webbyrå #techtech",
+    "approved": true,
+    "posted_at": null,
+    "media_id": null
+  },
+  {
+    "id": "v2-10",
+    "day": 11,
+    "slot": "08:00",
+    "image": "posts/images/v2-10.jpg",
+    "caption": "Varje extra klick är ett tillfälle för kunden att ge upp. Gör vägen till dig kort.\n\n👉 Beskriv din idé på techtech.se (länk i bio)\n\n#hemsida #webbdesign #småföretag #företagare #göteborg #egenföretagare #webbyrå #techtech",
+    "approved": true,
+    "posted_at": null,
+    "media_id": null
+  },
+  {
+    "id": "v2-11",
+    "day": 11,
+    "slot": "12:00",
+    "image": "posts/images/v2-11.jpg",
+    "caption": "Det ingår när vi bygger din sajt. En bra grund att stå på när du vill synas på Google.\n\n👉 Beskriv din idé på techtech.se (länk i bio)\n\n#hemsida #webbdesign #småföretag #företagare #göteborg #egenföretagare #webbyrå #techtech",
+    "approved": true,
+    "posted_at": null,
+    "media_id": null
+  },
+  {
+    "id": "reel-v2-04",
+    "day": 11,
+    "slot": "16:00",
+    "image": "posts/images/reel-v2-04.jpg",
+    "video": "posts/videos/reel-v2-04.mp4",
+    "caption": "Vad får man för 6 499 kr? 👇\n\nMobilanpassad design, kontaktformulär, domän (upp till 250 kr år 1), grundläggande SEO-struktur, företagsmejl och publicering. Engångspris, exkl. moms.\n\n👉 Beskriv din idé på techtech.se (länk i bio)\n\n#hemsida #webbdesign #småföretag #företagare #göteborg #egenföretagare #webbyrå #techtech #reels",
+    "approved": true,
+    "posted_at": null,
+    "media_id": null
+  },
+  {
+    "id": "v2-12",
+    "day": 11,
+    "slot": "20:00",
+    "image": "posts/images/v2-12.jpg",
+    "caption": "Premium hemsida för 6 499 kr exkl. moms. Du får en betallänk, vi bygger. Enkelt.\n\n👉 Beskriv din idé på techtech.se (länk i bio)\n\n#hemsida #webbdesign #småföretag #företagare #göteborg #egenföretagare #webbyrå #techtech",
+    "approved": true,
+    "posted_at": null,
+    "media_id": null
+  },
+  {
+    "id": "v2-13",
+    "day": 12,
+    "slot": "08:00",
+    "image": "posts/images/v2-13.jpg",
+    "caption": "Du behöver ingen lång historia. Tre ärliga meningar bygger mer förtroende än en hel sida floskler.\n\n👉 Beskriv din idé på techtech.se (länk i bio)\n\n#hemsida #webbdesign #småföretag #företagare #göteborg #egenföretagare #webbyrå #techtech",
+    "approved": true,
+    "posted_at": null,
+    "media_id": null
+  },
+  {
+    "id": "v2-14",
+    "day": 12,
+    "slot": "12:00",
+    "image": "posts/images/v2-14.jpg",
+    "caption": "Läsbar text, stora knappar och ett nummer man kan trycka på. Det är grunden i allt vi bygger.\n\n👉 Beskriv din idé på techtech.se (länk i bio)\n\n#hemsida #webbdesign #småföretag #företagare #göteborg #egenföretagare #webbyrå #techtech",
+    "approved": true,
+    "posted_at": null,
+    "media_id": null
+  },
+  {
+    "id": "reel-v2-05",
+    "day": 12,
+    "slot": "16:00",
+    "image": "posts/images/reel-v2-05.jpg",
+    "video": "posts/videos/reel-v2-05.mp4",
+    "caption": "Vem fixar sajten när något ska ändras? 🛠️\n\nMed valfri drift för 249 kr/mån (exkl. moms) får du hosting, teknisk förvaltning, mindre ändringar och support.\n\n👉 Beskriv din idé på techtech.se (länk i bio)\n\n#hemsida #webbdesign #småföretag #företagare #göteborg #egenföretagare #webbyrå #techtech #reels",
+    "approved": true,
+    "posted_at": null,
+    "media_id": null
+  },
+  {
+    "id": "v2-15",
+    "day": 12,
+    "slot": "20:00",
+    "image": "posts/images/v2-15.jpg",
+    "caption": "Vi släpper inte taget när sajten är live. Du väljer själv hur mycket hjälp du vill ha.\n\n👉 Beskriv din idé på techtech.se (länk i bio)\n\n#hemsida #webbdesign #småföretag #företagare #göteborg #egenföretagare #webbyrå #techtech",
+    "approved": true,
+    "posted_at": null,
+    "media_id": null
+  },
+  {
+    "id": "v2-16",
+    "day": 13,
+    "slot": "08:00",
+    "image": "posts/images/v2-16.jpg",
+    "caption": "Tre svar som gör hela bygget snabbare. Spara inlägget och fundera en kväll.\n\n👉 Beskriv din idé på techtech.se (länk i bio)\n\n#hemsida #webbdesign #småföretag #företagare #göteborg #egenföretagare #webbyrå #techtech",
+    "approved": true,
+    "posted_at": null,
+    "media_id": null
+  },
+  {
+    "id": "v2-17",
+    "day": 13,
+    "slot": "12:00",
+    "image": "posts/images/v2-17.jpg",
+    "caption": "Ett litet tekniskt val som gör det enklare för kunder att faktiskt höra av sig.\n\n👉 Beskriv din idé på techtech.se (länk i bio)\n\n#hemsida #webbdesign #småföretag #företagare #göteborg #egenföretagare #webbyrå #techtech",
+    "approved": true,
+    "posted_at": null,
+    "media_id": null
+  },
+  {
+    "id": "reel-v2-06",
+    "day": 13,
+    "slot": "16:00",
+    "image": "posts/images/reel-v2-06.jpg",
+    "video": "posts/videos/reel-v2-06.mp4",
+    "caption": "Kunderna hittar dig på Instagram. Sen då? 💬\n\nLåt länken i bio leda till en egen hemsida med dina tjänster, din info och ett enkelt sätt att nå dig.\n\n👉 Beskriv din idé på techtech.se (länk i bio)\n\n#hemsida #webbdesign #småföretag #företagare #göteborg #egenföretagare #webbyrå #techtech #reels",
+    "approved": true,
+    "posted_at": null,
+    "media_id": null
+  },
+  {
+    "id": "v2-18",
+    "day": 13,
+    "slot": "20:00",
+    "image": "posts/images/v2-18.jpg",
+    "caption": "Tomma sidan är jobbig. Därför börjar vi alltid med ett samtal om vad du vill få fram.\n\n👉 Beskriv din idé på techtech.se (länk i bio)\n\n#hemsida #webbdesign #småföretag #företagare #göteborg #egenföretagare #webbyrå #techtech",
+    "approved": true,
+    "posted_at": null,
+    "media_id": null
+  },
+  {
+    "id": "v2-19",
+    "day": 14,
+    "slot": "08:00",
+    "image": "posts/images/v2-19.jpg",
+    "caption": "En egen domän ser proffsigt ut i alla sammanhang. Och den leder till en plats du själv äger.\n\n👉 Beskriv din idé på techtech.se (länk i bio)\n\n#hemsida #webbdesign #småföretag #företagare #göteborg #egenföretagare #webbyrå #techtech",
+    "approved": true,
+    "posted_at": null,
+    "media_id": null
+  },
+  {
+    "id": "v2-20",
+    "day": 14,
+    "slot": "12:00",
+    "image": "posts/images/v2-20.jpg",
+    "caption": "Du behöver inte ha allt klart. Börja med en beskrivning, så tar vi det därifrån.\n\n👉 Beskriv din idé på techtech.se (länk i bio)\n\n#hemsida #webbdesign #småföretag #företagare #göteborg #egenföretagare #webbyrå #techtech",
+    "approved": true,
+    "posted_at": null,
+    "media_id": null
+  },
+  {
+    "id": "reel-v2-07",
+    "day": 14,
+    "slot": "16:00",
+    "image": "posts/images/reel-v2-07.jpg",
+    "video": "posts/videos/reel-v2-07.mp4",
+    "caption": "Från idé till hemsida i 4 steg. 🚀\n\n1. Beskriv din idé\n2. Vi går igenom mål och innehåll\n3. Du får en betallänk\n4. Vi bygger och publicerar\nEnklare sajter inom 48 h när materialet är klart.\n\n👉 Beskriv din idé på techtech.se (länk i bio)\n\n#hemsida #webbdesign #småföretag #företagare #göteborg #egenföretagare #webbyrå #techtech #reels",
+    "approved": true,
+    "posted_at": null,
+    "media_id": null
+  },
+  {
+    "id": "v2-21",
+    "day": 14,
+    "slot": "20:00",
+    "image": "posts/images/v2-21.jpg",
+    "caption": "Fast pris och allt det viktigaste ingår. Enklare sajter kan vara klara inom 48 h när materialet är klart.\n\n👉 Beskriv din idé på techtech.se (länk i bio)\n\n#hemsida #webbdesign #småföretag #företagare #göteborg #egenföretagare #webbyrå #techtech",
+    "approved": true,
+    "posted_at": null,
+    "media_id": null
   }
 ]
