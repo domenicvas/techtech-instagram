@@ -60,3 +60,11 @@ För att pausa allt: Actions → Posta på Instagram → "..." → Disable workf
 - **Nya inlägg:** ändra texterna i `tools/generate_posts.py` och kör `python tools/generate_posts.py`
   (kräver `pip install pillow` och typsnittet Inter). Eller be Claude göra nästa vecka.
 - Om kön tar slut gör skriptet ingenting och skriver bara ut att inget godkänt inlägg finns.
+
+---
+
+## Högtider och säsong
+- Ett inlägg med `"date": "ÅÅÅÅ-MM-DD"` i `posts/queue.json` postas **bara den dagen**, tidigast vid sin `slot` (svensk tid), och går före de vanliga inläggen. Har dagen passerat hoppas det över.
+- Inlägg utan `date` fyller resten av tiderna i köordning.
+- Skapa nya: lägg till poster i `P` i `tools/season_posts.py` (illustrationer i `tools/season_art.py`) och kör `python tools/season_posts.py`. Kräver `pip install pillow cairocffi`.
+- Säsongsreels: `python tools/reel/make_reel_season.py <namn>`.

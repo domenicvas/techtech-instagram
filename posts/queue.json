@@ -153,12 +153,13 @@
   {
     "id": "v1-15",
     "day": 4,
-    "slot": "16:00",
+    "slot": "12:00",
     "image": "posts/images/v1-15.jpg",
     "caption": "Nytt år, nya kunder. Gör det enkelt för dem att hitta dig från dag ett.\n\n👉 Beskriv din idé på techtech.se (länk i bio)\n\n#hemsida #webbdesign #småföretag #företagare #göteborg #egenföretagare #webbyrå #techtech",
     "approved": true,
     "posted_at": null,
-    "media_id": null
+    "media_id": null,
+    "date": "2027-01-02"
   },
   {
     "id": "v1-16",
@@ -283,12 +284,13 @@
   {
     "id": "v1-28",
     "day": 7,
-    "slot": "20:00",
+    "slot": "12:00",
     "image": "posts/images/v1-28.jpg",
     "caption": "Beskriv din idé idag – så kan du ha en ny hemsida innan veckan är slut.\n\n👉 Beskriv din idé på techtech.se (länk i bio)\n\n#hemsida #webbdesign #småföretag #företagare #göteborg #egenföretagare #webbyrå #techtech",
     "approved": true,
     "posted_at": null,
-    "media_id": null
+    "media_id": null,
+    "date": "2027-01-04"
   },
   {
     "id": "v2-01",
@@ -549,12 +551,13 @@
   {
     "id": "v2-20",
     "day": 14,
-    "slot": "12:00",
+    "slot": "20:00",
     "image": "posts/images/v2-20.jpg",
     "caption": "Du behöver inte ha allt klart. Börja med en beskrivning, så tar vi det därifrån.\n\n👉 Beskriv din idé på techtech.se (länk i bio)\n\n#hemsida #webbdesign #småföretag #företagare #göteborg #egenföretagare #webbyrå #techtech",
     "approved": true,
     "posted_at": null,
-    "media_id": null
+    "media_id": null,
+    "date": "2027-01-10"
   },
   {
     "id": "reel-v2-07",
@@ -573,6 +576,268 @@
     "slot": "20:00",
     "image": "posts/images/v2-21.jpg",
     "caption": "Fast pris och allt det viktigaste ingår. Enklare sajter kan vara klara inom 48 h när materialet är klart.\n\n👉 Beskriv din idé på techtech.se (länk i bio)\n\n#hemsida #webbdesign #småföretag #företagare #göteborg #egenföretagare #webbyrå #techtech",
+    "approved": true,
+    "posted_at": null,
+    "media_id": null
+  },
+  {
+    "id": "jul-01",
+    "date": "2026-12-23",
+    "slot": "08:00",
+    "image": "posts/images/jul-01.jpg",
+    "caption": "Dan före dopparedan! 🕯️\n\nHur ligger ni till – allt klart eller sista-minuten-panik? Skriv i kommentarerna.\n\n#hemsida #webbdesign #småföretag #företagare #göteborg #egenföretagare #webbyrå #techtech #godjul #jul2026",
+    "approved": true,
+    "posted_at": null,
+    "media_id": null
+  },
+  {
+    "id": "jul-02",
+    "date": "2026-12-23",
+    "slot": "12:00",
+    "image": "posts/images/jul-02.jpg",
+    "caption": "Tre snabba saker som gör att kunderna slipper undra om du har öppet i jul. ✅\n\nSpara inlägget och bocka av innan du stänger datorn.\n\n#hemsida #webbdesign #småföretag #företagare #göteborg #egenföretagare #webbyrå #techtech #godjul #jul2026",
+    "approved": true,
+    "posted_at": null,
+    "media_id": null
+  },
+  {
+    "id": "jul-03",
+    "date": "2026-12-23",
+    "slot": "16:00",
+    "image": "posts/images/jul-03.jpg",
+    "caption": "Alla andra får julklappar. Varför inte företaget? 🎁\n\nPremium hemsida till fast pris: 6 499 kr exkl. moms.\n\n👉 Beskriv din idé på techtech.se (länk i bio)\n\n#hemsida #webbdesign #småföretag #företagare #göteborg #egenföretagare #webbyrå #techtech #godjul #jul2026",
+    "approved": true,
+    "posted_at": null,
+    "media_id": null
+  },
+  {
+    "id": "jul-04",
+    "date": "2026-12-23",
+    "slot": "20:00",
+    "image": "posts/images/jul-04.jpg",
+    "caption": "Uppesittarkväll! ✨\n\nVad står på bordet hos er i kväll – glögg, pepparkakor eller skinkmacka?\n\n#hemsida #webbdesign #småföretag #företagare #göteborg #egenföretagare #webbyrå #techtech #godjul #jul2026",
+    "approved": true,
+    "posted_at": null,
+    "media_id": null
+  },
+  {
+    "id": "jul-05",
+    "date": "2026-12-24",
+    "slot": "08:00",
+    "image": "posts/images/jul-05.jpg",
+    "caption": "God jul från oss på Tech & Tech! 🎄\n\nVi hoppas att du får en riktigt fin dag med dem du tycker om.\n\n#hemsida #webbdesign #småföretag #företagare #göteborg #egenföretagare #webbyrå #techtech #godjul #jul2026",
+    "approved": true,
+    "posted_at": null,
+    "media_id": null
+  },
+  {
+    "id": "jul-06",
+    "date": "2026-12-24",
+    "slot": "12:00",
+    "image": "posts/images/jul-06.jpg",
+    "caption": "Alla andra listor kan vänta. 🍪\n\nVilken punkt börjar du med?\n\n#hemsida #webbdesign #småföretag #företagare #göteborg #egenföretagare #webbyrå #techtech #godjul #jul2026",
+    "approved": true,
+    "posted_at": null,
+    "media_id": null
+  },
+  {
+    "id": "jul-07",
+    "date": "2026-12-24",
+    "slot": "20:00",
+    "image": "posts/images/jul-07.jpg",
+    "caption": "Där fick vi storstryk. 🎅\n\nHoppas att klapparna satt som de skulle. God jul!\n\n#hemsida #webbdesign #småföretag #företagare #göteborg #egenföretagare #webbyrå #techtech #godjul #jul2026",
+    "approved": true,
+    "posted_at": null,
+    "media_id": null
+  },
+  {
+    "id": "jul-08",
+    "date": "2026-12-25",
+    "slot": "08:00",
+    "image": "posts/images/jul-08.jpg",
+    "caption": "God fortsättning! ☃️\n\nTa det lugnt i dag. Det är du värd.\n\n#hemsida #webbdesign #småföretag #företagare #göteborg #egenföretagare #webbyrå #techtech #godjul #jul2026",
+    "approved": true,
+    "posted_at": null,
+    "media_id": null
+  },
+  {
+    "id": "jul-09",
+    "date": "2026-12-25",
+    "slot": "12:00",
+    "image": "posts/images/jul-09.jpg",
+    "caption": "Hård klapp eller mjuk klapp? 🎁\n\nSkriv årets bästa julklapp i kommentarerna.\n\n#hemsida #webbdesign #småföretag #företagare #göteborg #egenföretagare #webbyrå #techtech #godjul #jul2026",
+    "approved": true,
+    "posted_at": null,
+    "media_id": null
+  },
+  {
+    "id": "jul-10",
+    "date": "2026-12-25",
+    "slot": "20:00",
+    "image": "posts/images/jul-10.jpg",
+    "caption": "Det finaste med en bra hemsida: den jobbar när du inte gör det. 💤\n\nTjänster, öppettider och kontaktformulär finns där dygnet runt.\n\n👉 Beskriv din idé på techtech.se (länk i bio)\n\n#hemsida #webbdesign #småföretag #företagare #göteborg #egenföretagare #webbyrå #techtech #godjul #jul2026",
+    "approved": true,
+    "posted_at": null,
+    "media_id": null
+  },
+  {
+    "id": "jul-11",
+    "date": "2026-12-26",
+    "slot": "12:00",
+    "image": "posts/images/jul-11.jpg",
+    "caption": "Tre små saker du hinner innan nästa skinkmacka. 📱\n\n👉 Beskriv din idé på techtech.se (länk i bio)\n\n#hemsida #webbdesign #småföretag #företagare #göteborg #egenföretagare #webbyrå #techtech #godjul #jul2026",
+    "approved": true,
+    "posted_at": null,
+    "media_id": null
+  },
+  {
+    "id": "jul-12",
+    "date": "2026-12-26",
+    "slot": "20:00",
+    "image": "posts/images/jul-12.jpg",
+    "caption": "Inga röda lappar och inga konstiga ordinariepriser. Bara en premium hemsida till fast pris: 6 499 kr exkl. moms.\n\n👉 Beskriv din idé på techtech.se (länk i bio)\n\n#hemsida #webbdesign #småföretag #företagare #göteborg #egenföretagare #webbyrå #techtech #mellandagar",
+    "approved": true,
+    "posted_at": null,
+    "media_id": null
+  },
+  {
+    "id": "nyar-01",
+    "date": "2026-12-27",
+    "slot": "12:00",
+    "image": "posts/images/nyar-01.jpg",
+    "caption": "Mellandagarna är perfekta för att tänka klart. ❄️\n\nVad ska hemsidan göra för ditt företag nästa år? Några rader räcker för att börja.\n\n👉 Beskriv din idé på techtech.se (länk i bio)\n\n#hemsida #webbdesign #småföretag #företagare #göteborg #egenföretagare #webbyrå #techtech #mellandagar",
+    "approved": true,
+    "posted_at": null,
+    "media_id": null
+  },
+  {
+    "id": "nyar-02",
+    "date": "2026-12-28",
+    "slot": "12:00",
+    "image": "posts/images/nyar-02.jpg",
+    "caption": "Företaget får ett bokslut. Hemsidan förtjänar också ett. 📋\n\nSpara listan och gå igenom sajten innan nyår.\n\n👉 Beskriv din idé på techtech.se (länk i bio)\n\n#hemsida #webbdesign #småföretag #företagare #göteborg #egenföretagare #webbyrå #techtech #mellandagar",
+    "approved": true,
+    "posted_at": null,
+    "media_id": null
+  },
+  {
+    "id": "nyar-03",
+    "date": "2026-12-29",
+    "slot": "12:00",
+    "image": "posts/images/nyar-03.jpg",
+    "caption": "Ett gammalt årtal i sidfoten får hela sajten att kännas övergiven. 👀\n\nKolla din i dag och byt på nyårsdagen.\n\n👉 Beskriv din idé på techtech.se (länk i bio)\n\n#hemsida #webbdesign #småföretag #företagare #göteborg #egenföretagare #webbyrå #techtech #mellandagar",
+    "approved": true,
+    "posted_at": null,
+    "media_id": null
+  },
+  {
+    "id": "nyar-04",
+    "date": "2026-12-30",
+    "slot": "12:00",
+    "image": "posts/images/nyar-04.jpg",
+    "caption": "Löften som faktiskt går att hålla. 💪\n\nVilket är ditt företags nyårslöfte?\n\n👉 Beskriv din idé på techtech.se (länk i bio)\n\n#hemsida #webbdesign #småföretag #företagare #göteborg #egenföretagare #webbyrå #techtech #gottnyttår #nyår #2027",
+    "approved": true,
+    "posted_at": null,
+    "media_id": null
+  },
+  {
+    "id": "nyar-05",
+    "date": "2026-12-31",
+    "slot": "08:00",
+    "image": "posts/images/nyar-05.jpg",
+    "caption": "Sista dagen på året! ⏰\n\nBerätta: vad är du och ditt företag mest stolta över under 2026?\n\n#hemsida #webbdesign #småföretag #företagare #göteborg #egenföretagare #webbyrå #techtech #gottnyttår #nyår #2027",
+    "approved": true,
+    "posted_at": null,
+    "media_id": null
+  },
+  {
+    "id": "nyar-06",
+    "date": "2026-12-31",
+    "slot": "12:00",
+    "image": "posts/images/nyar-06.jpg",
+    "caption": "Tre saker som inte får följa med in i 2027. 👋\n\nVad lämnar du kvar?\n\n#hemsida #webbdesign #småföretag #företagare #göteborg #egenföretagare #webbyrå #techtech #gottnyttår #nyår #2027",
+    "approved": true,
+    "posted_at": null,
+    "media_id": null
+  },
+  {
+    "id": "nyar-07",
+    "date": "2026-12-31",
+    "slot": "20:00",
+    "image": "posts/images/nyar-07.jpg",
+    "caption": "Gott nytt år från oss på Tech & Tech! 🎆\n\nTack för att du följer oss. Vi ses 2027!\n\n#hemsida #webbdesign #småföretag #företagare #göteborg #egenföretagare #webbyrå #techtech #gottnyttår #nyår #2027",
+    "approved": true,
+    "posted_at": null,
+    "media_id": null
+  },
+  {
+    "id": "nyar-08",
+    "date": "2027-01-01",
+    "slot": "08:00",
+    "image": "posts/images/nyar-08.jpg",
+    "caption": "Hej 2027! 🎉\n\nVad ser du mest fram emot i år?\n\n#hemsida #webbdesign #småföretag #företagare #göteborg #egenföretagare #webbyrå #techtech #gottnyttår #nyår #2027",
+    "approved": true,
+    "posted_at": null,
+    "media_id": null
+  },
+  {
+    "id": "nyar-09",
+    "date": "2027-01-01",
+    "slot": "16:00",
+    "image": "posts/images/nyar-09.jpg",
+    "caption": "Stora planer kan vänta till i morgon. ☕\n\nGod fortsättning på det nya året!\n\n#hemsida #webbdesign #småföretag #företagare #göteborg #egenföretagare #webbyrå #techtech #gottnyttår #nyår #2027",
+    "approved": true,
+    "posted_at": null,
+    "media_id": null
+  },
+  {
+    "id": "nyar-10",
+    "date": "2027-01-04",
+    "slot": "08:00",
+    "image": "posts/images/nyar-10.jpg",
+    "caption": "Ny vecka, nytt år och en ganska tom att göra-lista. Passa på innan den fylls. 🚀\n\nPremium hemsida: 6 499 kr exkl. moms.\n\n👉 Beskriv din idé på techtech.se (länk i bio)\n\n#hemsida #webbdesign #småföretag #företagare #göteborg #egenföretagare #webbyrå #techtech #nyttår #2027",
+    "approved": true,
+    "posted_at": null,
+    "media_id": null
+  },
+  {
+    "id": "nyar-11",
+    "date": "2027-01-06",
+    "slot": "12:00",
+    "image": "posts/images/nyar-11.jpg",
+    "caption": "Trettondedag jul – en sista andningspaus innan vardagen drar igång på riktigt. 🌟\n\n#hemsida #webbdesign #småföretag #företagare #göteborg #egenföretagare #webbyrå #techtech #trettondagen",
+    "approved": true,
+    "posted_at": null,
+    "media_id": null
+  },
+  {
+    "id": "nyar-12",
+    "date": "2027-01-13",
+    "slot": "12:00",
+    "image": "posts/images/nyar-12.jpg",
+    "caption": "Tjugondag Knut! 🎄👋\n\nGranen ska ut. Om hemsidan känns lika barrig vet du var vi finns.\n\n👉 Beskriv din idé på techtech.se (länk i bio)\n\n#hemsida #webbdesign #småföretag #företagare #göteborg #egenföretagare #webbyrå #techtech #tjugondagknut",
+    "approved": true,
+    "posted_at": null,
+    "media_id": null
+  },
+  {
+    "id": "reel-jul-01",
+    "date": "2026-12-24",
+    "slot": "16:00",
+    "image": "posts/images/reel-jul-01.jpg",
+    "video": "posts/videos/reel-jul-01.mp4",
+    "caption": "God jul! 🎄\n\nStäng datorn, ta en pepparkaka till och njut av ledigheten. Vi hörs när du är tillbaka.\n\n#hemsida #webbdesign #småföretag #företagare #göteborg #egenföretagare #webbyrå #techtech #godjul #jul2026 #reels",
+    "approved": true,
+    "posted_at": null,
+    "media_id": null
+  },
+  {
+    "id": "reel-nyar-01",
+    "date": "2026-12-31",
+    "slot": "16:00",
+    "image": "posts/images/reel-nyar-01.jpg",
+    "video": "posts/videos/reel-nyar-01.mp4",
+    "caption": "5, 4, 3, 2, 1 … 🎆\n\nHej då 2026, hej 2027! Vad är ditt företags nyårslöfte?\n\n#hemsida #webbdesign #småföretag #företagare #göteborg #egenföretagare #webbyrå #techtech #gottnyttår #nyår #2027 #reels",
     "approved": true,
     "posted_at": null,
     "media_id": null

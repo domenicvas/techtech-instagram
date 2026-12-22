@@ -1,5 +1,6 @@
 """
 Publicerar NÄSTA godkända inlägg i posts/queue.json till Instagram.
+Inlägg med "date": "ÅÅÅÅ-MM-DD" postas bara den dagen (högtider/säsong), se next_post().
 
 Använder Instagram API med Instagram-inloggning (graph.instagram.com),
 som kräver ett Business- eller Creator-konto men ingen Facebook-sida.
@@ -19,6 +20,7 @@ import os
 import sys
 import time
 from datetime import datetime, timezone
+from zoneinfo import ZoneInfo
 
 import requests
 
@@ -56,11 +58,20 @@ def save_queue(queue):
         f.write("\n")
 
 
-def next_post(queue):
-    for p in queue:
-        if p.get("approved") and not p.get("posted_at"):
-            return p
-    return None
+def next_post(queue, now=None):
+    """Väljer nästa inlägg (svensk tid).
+
+    Inlägg MED "date" (högtider, säsong) postas bara just den dagen, från sin "slot" och framåt.
+    Har dagen passerat hoppas de över, så att inget julinlägg dyker upp i januari.
+    Finns inget daterat inlägg för stunden tas nästa vanliga inlägg UTAN "date", i köordning.
+    """
+    now = now or datetime.now(ZoneInfo("Europe/Stockholm"))
+    today, clock = now.strftime("%Y-%m-%d"), now.strftime("%H:%M")
+    ready = [p for p in queue if p.get("approved") and not p.get("posted_at")]
+    due = [p for p in ready if p.get("date") == today and p.get("slot", "00:00") <= clock]
+    if due:
+        return max(due, key=lambda p: p.get("slot", "00:00"))  # senaste passerade tiden först
+    return next((p for p in ready if not p.get("date")), None)
 
 
 def api(method, path, **params):
