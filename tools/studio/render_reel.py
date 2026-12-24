@@ -20,7 +20,9 @@ with sync_playwright() as p:
             continue
         cuts = pg.evaluate("[...document.querySelectorAll('.sc')].map(e=>+e.dataset.s).filter(x=>x>0)")
         wav = tempfile.mktemp(suffix=".wav")
-        make_beat(wav, dur, cuts, float(d["ding"]), bpm=int(d["bpm"]), seed=zlib.crc32(n.encode()) % 9999, chords=d["chords"], style=d["style"], lead=d["lead"])
+        if d.get("musik"):
+            sys.path.insert(0, H); from musik import spar; spar(wav, d["musik"])
+        else: make_beat(wav, dur, cuts, float(d["ding"]), bpm=int(d["bpm"]), seed=zlib.crc32(n.encode()) % 9999, chords=d["chords"], style=d["style"], lead=d["lead"])
         out = f"{P}/videos/{week}-{n}.mp4"
         ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "image2pipe", "-framerate", str(FPS), "-c:v", "mjpeg", "-i", "-", "-i", wav, "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-vf", "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-c:a", "aac", "-b:a", "160k", "-ar", "44100", "-t", str(dur), "-movflags", "+faststart", out], stdin=subprocess.PIPE)
         for i in range(int(dur * FPS)): ff.stdin.write(shot(i / FPS))
