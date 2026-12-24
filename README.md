@@ -1,5 +1,13 @@
 # Tech & Tech – automatisk Instagram-postning (4 inlägg/dag)
 
+## REGEL: texten ska gå att förstå direkt (Domenic, 24 december 2026)
+Gäller ALLA inlägg, även humor och högtider. En ny besökare ska förstå bilden och bildtexten på några sekunder, utan förklaring.
+- Säg rakt ut vad det handlar om. Handlar det om en hemsida ska ordet "hemsida" stå i bilden.
+- Inga ordlekar, interna skämt eller halva meningar som kräver att man redan fattat poängen (exempel på fel: "Där fick vi storstryk", "Vi behöver 48 timmar").
+- Bildtextens första mening ska gå att förstå utan bilden, och bilden utan bildtexten.
+- Villkor skrivs i klartext, till exempel "Gäller enklare hemsidor, när vi har fått dina texter och bilder".
+- Läs varje inlägg som en främling innan det läggs i kön. Kan det missförstås: skriv om eller ta bort det.
+
 Ett schema i GitHub Actions kör `scripts/post.py` kl. **08, 12, 16 och 20** (svensk vintertid).
 Varje körning publicerar **nästa** inlägg i `posts/queue.json`. Allt är förgodkänt.
 Vill du stoppa ett enskilt inlägg: ändra dess `"approved": true` till `false`.
