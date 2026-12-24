@@ -1,0 +1,32 @@
+<style>body{margin:0;background:transparent}</style><script type="importmap">{"imports":{"three":"/tmp/npm/node_modules/three/build/three.module.js"}}</script>
+<script type="module">
+import * as T from 'three';import {RoomEnvironment} from '/tmp/npm/node_modules/three/examples/jsm/environments/RoomEnvironment.js';
+const S=760,r=new T.WebGLRenderer({alpha:true,antialias:true,preserveDrawingBuffer:true});r.setSize(S,S);r.setClearColor(0,0);r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=location.hash=='#ror'?1.15:.72;document.body.append(r.domElement);
+const sc=new T.Scene(),cam=new T.PerspectiveCamera(30,1,.1,100);cam.position.set(0,1.2,9.2);cam.lookAt(0,0,0);
+sc.environment=new T.PMREMGenerator(r).fromScene(new RoomEnvironment(),.03).texture;sc.environmentIntensity=.75;
+const L=(c,i,x,y,z)=>{const l=new T.DirectionalLight(c,i);l.position.set(x,y,z);sc.add(l)};
+const M=(c,m=0,ro=.3,o={})=>new T.MeshPhysicalMaterial({color:c,metalness:m,roughness:ro,...o});const g=new T.Group();sc.add(g);
+const add=(geo,mat,x=0,y=0,z=0,p=g)=>{const m=new T.Mesh(geo,mat);m.position.set(x,y,z);p.add(m);return m};
+const V=(...a)=>new T.Vector3(...a);const which=location.hash.slice(1);
+if(which=='ror'){L(0x3f7bff,5,-4,2,3);L(0xffffff,2,4,5,4);
+  const cr=M(0xdfe8ff,1,.1),bl=M(0x1f55ff,.75,.16,{clearcoat:1});
+  // rörslinga med mjuka krökar
+  const pts=[V(-1.9,-1.7,0),V(-1.9,1.1,0),V(-.65,1.1,.5),V(-.65,-1.1,.5),V(.65,-1.1,-.4),V(.65,1.4,-.4),V(1.9,1.4,0),V(1.9,-1.7,0)];
+  const cp=new T.CurvePath();let a=pts[0].clone();for(let i=1;i<pts.length;i++){const p=pts[i],n=pts[i+1];if(!n){cp.add(new T.LineCurve3(a,p));break}
+    const d1=p.clone().sub(pts[i-1]).setLength(.45),d2=n.clone().sub(p).setLength(.45),b=p.clone().sub(d1),c=p.clone().add(d2);cp.add(new T.LineCurve3(a,b));cp.add(new T.QuadraticBezierCurve3(b,p,c));a=c}
+  add(new T.TubeGeometry(cp,420,.33,40),cr);
+  for(const[x,y,z]of[[-1.9,-.3,0],[-.65,0,.5],[.65,.2,-.4],[1.9,-.2,0]]){add(new T.CylinderGeometry(.45,.45,.42,48),bl,x,y,z);add(new T.TorusGeometry(.45,.05,16,48),cr,x,y+.21,z).rotation.x=Math.PI/2;add(new T.TorusGeometry(.45,.05,16,48),cr,x,y-.21,z).rotation.x=Math.PI/2}
+}else if(which=='tak'){L(0xff6a1a,5,-4,3,3);L(0xffffff,2.4,4,5,4);
+  const w=M(0x23262d,.5,.35),tile=M(0xff5a14,.35,.25,{clearcoat:1}),gl=M(0xffd9a0,0,.2,{emissive:0xffa040,emissiveIntensity:1.6});
+  add(new T.BoxGeometry(2.7,1.5,2.4),w,0,-1.05,0);const sh=new T.Shape();sh.moveTo(-1.35,0);sh.lineTo(1.35,0);sh.lineTo(0,1.25);const ge=new T.ExtrudeGeometry(sh,{depth:2.4,bevelEnabled:false});add(ge,w,0,-.3,-1.2);
+  const ang=Math.atan2(1.25,1.35),len=2.15;for(const s of[-1,1]){const p=new T.Group();p.position.set(0,1.02,0);p.rotation.z=-s*ang;g.add(p);for(let i=0;i<7;i++)for(let j=0;j<8;j++){const m=add(new T.CapsuleGeometry(.17,.2,6,14),tile,s*(.17+i*len/7),-.02+i*.004,-1.22+j*.349,p);m.rotation.z=Math.PI/2-s*.13;m.scale.set(.42,1,1)}}
+  add(new T.CapsuleGeometry(.13,2.6,8,20),tile,0,1.06,0).rotation.x=Math.PI/2;
+  add(new T.BoxGeometry(.5,.55,.04),gl,-.62,-.95,1.21);add(new T.BoxGeometry(.5,1.05,.04),M(0xff5a14,.2,.3),.5,-1.27,1.21);add(new T.BoxGeometry(.42,1,.42),w,.75,1,-.4);g.scale.setScalar(.88);g.position.y=.1
+}else{L(0xffc21a,3,-4,3,3);L(0xffffff,2.6,4,5,4);
+  const bun=M(0xe39a4a,0,.45,{clearcoat:.5,clearcoatRoughness:.3}),kv=M(0xb8301a,0,.18,{clearcoat:1}),sen=M(0xffc400,0,.15,{clearcoat:1});
+  for(const s of[-1,1]){const b=add(new T.CapsuleGeometry(.62,2.7,20,40),bun,0,-.28,s*.42);b.rotation.z=Math.PI/2;b.scale.set(1,1,.8)}
+  add(new T.CapsuleGeometry(.43,3.5,20,40),kv,0,.2,0).rotation.z=Math.PI/2;
+  const q=[];for(let i=0;i<=80;i++){const u=i/80;q.push(V(-1.75+3.5*u,.6-.09*Math.abs(Math.sin(u*Math.PI*9)),Math.sin(u*Math.PI*9)*.24))}
+  add(new T.TubeGeometry(new T.CatmullRomCurve3(q),300,.095,16),sen);g.scale.setScalar(1.05)}
+window.frame=u=>{g.rotation.set(which=='korv'?.45:.12,which=='ror'?Math.sin(u*6.2832)*.75:which=='tak'?-.55+Math.sin(u*6.2832)*.55:u*6.2832,which=='korv'?.18:0);r.render(sc,cam);return r.domElement.toDataURL('image/webp',.9)};window.ok=1;
+</script>

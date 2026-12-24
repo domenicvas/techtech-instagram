@@ -12,7 +12,7 @@ with sync_playwright() as p:
     for f in sorted(glob.glob(f"{H}/{week}/r-*.html")):
         n = os.path.basename(f)[:-5]
         if only and n not in only: continue
-        pg.goto("file://" + f); pg.evaluate("document.fonts.ready")
+        pg.goto("file://" + f); pg.evaluate("document.fonts.ready"); pg.evaluate("window.ready && window.ready.then(()=>1)")
         d = pg.evaluate("({...document.querySelector('.reel').dataset})"); dur = float(d["dur"])
         shot = lambda t, **k: (pg.evaluate("t=>window.seek(t)", t), pg.screenshot(type="jpeg", quality=92, **k))[1]
         if still:

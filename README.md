@@ -77,3 +77,4 @@ Mål: inlägg som folk stannar vid, sparar och skickar vidare. Spel, igenkännin
 - `python tools/studio/render_slides.py v2026-53` gör bilder. `python tools/studio/render_reel.py v2026-53` gör reels med eget beat.
 - `python tools/studio/add_week.py v2026-53` lägger veckan i kön. `--pausa-fran DATUM` stoppar gamla opostade inlägg.
 - Karuseller i kön har `"images": [...]` (2–10 bilder). `posts/stats.json` samlar gillningar och kommentarer.
+- Techfilmer (`r-tech-*.html`): mörkt rum, skärm och 3D. Föremålen ritas i `tools/studio/tech/obj.html` och renderas med `python tools/studio/tech/obj.py ror tak korv` (kräver `npm i three` i /tmp/npm). Kör det före `render_reel.py`.
