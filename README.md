@@ -68,3 +68,12 @@ För att pausa allt: Actions → Posta på Instagram → "..." → Disable workf
 - Inlägg utan `date` fyller resten av tiderna i köordning.
 - Skapa nya: lägg till poster i `P` i `tools/season_posts.py` (illustrationer i `tools/season_art.py`) och kör `python tools/season_posts.py`. Kräver `pip install pillow cairocffi`.
 - Säsongsreels: `python tools/reel/make_reel_season.py <namn>`.
+
+---
+
+## Nya formatet: studion (från 26 december 2026)
+Mål: inlägg som folk stannar vid, sparar och skickar vidare. Spel, igenkänning, humor och riktiga tips först, sälj sist.
+- `tools/studio/vÅÅÅÅ-VV/` innehåller en vecka: `k-*.html` karuseller, `b-*.html` bilder, `r-*.html` reels och `vecka.json` med datum, tid och bildtext.
+- `python tools/studio/render_slides.py v2026-53` gör bilder. `python tools/studio/render_reel.py v2026-53` gör reels med eget beat.
+- `python tools/studio/add_week.py v2026-53` lägger veckan i kön. `--pausa-fran DATUM` stoppar gamla opostade inlägg.
+- Karuseller i kön har `"images": [...]` (2–10 bilder). `posts/stats.json` samlar gillningar och kommentarer.

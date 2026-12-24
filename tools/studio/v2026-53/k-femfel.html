@@ -1,0 +1,32 @@
+<link rel="stylesheet" href="../style.css">
+<style>
+.b{font-family:'Times New Roman',Tinos,serif;height:800px;background:#fff8d8;padding:26px 36px;display:flex;flex-direction:column;gap:22px;text-align:center}
+.menu{background:#8a8a2a;color:#fff;font-size:30px;padding:14px;display:flex;justify-content:space-around;text-decoration:underline}
+.b h3{margin:0;font-size:62px;color:#b00000;font-weight:700;line-height:1.05}
+.bild{border:3px solid #999;height:250px;display:flex;align-items:center;justify-content:center;font-size:32px;color:#666;background:#eee}
+.m{position:absolute;border:12px solid #FF2E7E;border-radius:50%;display:none}
+.m b{position:absolute;top:-34px;left:-46px;background:#FF2E7E;color:#fff;width:76px;height:76px;border-radius:50%;font:800 48px/72px 'Bricolage Grotesque';text-align:center}
+.facit .m{display:block}
+ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:24px}
+li{background:#fff;border-radius:28px;padding:24px 32px;font-size:42px;line-height:1.12;font-weight:700;display:flex;gap:30px;align-items:center}
+li b{background:#FF2E7E;color:#fff;flex:none;width:72px;height:72px;border-radius:50%;text-align:center;line-height:70px;font-size:44px}
+</style>
+<template id="bosse"><div class="site"><div class="bar"><i></i><i></i><i></i></div><div class="b">
+<div class="menu"><span>Hem</span><span>Om</span><span>Om oss</span><span>Om företaget</span></div>
+<h3>Välkommen till vår hemsida!!!</h3>
+<div class="bild">[ bild_final_NY(2).jpg saknas ]</div>
+<div style="font-size:34px;line-height:1.3">Vill ni komma i kontakt med oss?<br>Se vår Facebook.</div>
+<div style="font-size:26px;color:#777;margin-top:auto">© Bosses Bygg. Senast uppdaterad 14 mars 2014</div>
+</div>
+<div class="m" style="left:225px;top:62px;width:670px;height:122px"><b>1</b></div>
+<div class="m" style="left:20px;top:146px;width:880px;height:134px"><b style="left:-14px">2</b></div>
+<div class="m" style="left:180px;top:312px;width:570px;height:150px"><b>3</b></div>
+<div class="m" style="left:180px;top:500px;width:560px;height:160px"><b>4</b></div>
+<div class="m" style="left:150px;top:782px;width:620px;height:84px"><b>5</b></div>
+</div></template>
+<section><div class="s orange"><div><h1>Hitta 5 fel.</h1><p style="margin-top:18px">Du har tio sekunder. Facit på nästa bild.</p></div><div data-t="bosse"></div></div></section>
+<section class="facit"><div class="s mint"><div><h1>Facit!</h1><p style="margin-top:18px">Hur många fick du?</p></div><div data-t="bosse"></div></div></section>
+<section><div class="s lilac"><h2>Därför stör det kunden</h2><ol>
+<li><b>1</b>Tre menyval som betyder samma sak</li><li><b>2</b>Rubriken säger inte vad Bosse gör</li><li><b>3</b>Bilden saknas, så jobbet syns inte</li><li><b>4</b>Inget telefonnummer</li><li><b>5</b>Finns Bosse ens kvar?</li></ol></div></section>
+<section><div class="s ink"><h1>5 av 5?</h1><div class="col"><p style="font-size:64px">Skriv ditt resultat i kommentarerna.</p><div class="card yellow" style="transform:rotate(-2deg);color:var(--ink)"><p style="font-size:64px;font-weight:800">Skicka till någon som aldrig hittar femman.</p></div></div><div class="foot"><span>Tech &amp; Tech</span><span style="font-weight:500">Bosse är påhittad</span></div></div></section>
+<script>document.querySelectorAll('[data-t]').forEach(e=>e.append(document.getElementById(e.dataset.t).content.cloneNode(true)))</script>

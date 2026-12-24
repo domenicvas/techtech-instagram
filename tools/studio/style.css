@@ -1,0 +1,25 @@
+@font-face{font-family:'Bricolage Grotesque';src:url(font.woff2);font-weight:200 800;font-stretch:75% 100%}
+:root{--ink:#1B1026;--pink:#FF6FAE;--yellow:#FFE14A;--blue:#2B3FF2;--mint:#5CE6B0;--orange:#FF7A3D;--lilac:#C9A7FF;--white:#fff}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Bricolage Grotesque',sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+section{width:1080px;height:1350px;overflow:hidden;position:relative}
+.s{width:1080px;height:1350px;padding:80px;display:flex;flex-direction:column;justify-content:space-between}
+.pink{background:var(--pink)}.yellow{background:var(--yellow)}.blue{background:var(--blue);color:#fff}.mint{background:var(--mint)}
+.orange{background:var(--orange)}.lilac{background:var(--lilac)}.ink{background:var(--ink);color:#fff}.white{background:#fff;color:var(--ink)}
+h1,h2,p{margin:0}
+h1{font-size:150px;line-height:.93;font-weight:800;letter-spacing:-5px}
+h2{font-size:104px;line-height:.96;font-weight:800;letter-spacing:-3.5px}
+p{font-size:50px;line-height:1.15;font-weight:700}
+.card{border-radius:36px;padding:40px 46px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:32px}
+.col{display:flex;flex-direction:column;gap:28px}
+.pill{display:inline-block;border-radius:60px;padding:18px 40px;font-size:44px;font-weight:800}
+.foot{display:flex;justify-content:space-between;align-items:center;font-size:42px;font-weight:800}
+.arrow{width:130px;height:70px}
+/* reels */
+.reel{width:1080px;height:1920px;position:relative;overflow:hidden}
+.sc{position:absolute;inset:0;padding:230px 110px 430px 90px;display:flex;flex-direction:column;justify-content:center;gap:50px;height:1920px;width:1080px}
+/* påhittad sajt */
+.site{border-radius:32px;overflow:hidden;background:#fff;color:#222;position:relative}
+.bar{display:flex;gap:14px;padding:22px 30px;background:var(--ink)}
+.bar i{width:22px;height:22px;border-radius:50%;background:var(--pink)}.bar i:nth-child(2){background:var(--yellow)}.bar i:nth-child(3){background:var(--mint)}
