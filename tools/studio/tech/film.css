@@ -1,0 +1,23 @@
+@font-face{font-family:SG;src:url(sg.woff2);font-weight:300 700}@font-face{font-family:AR;src:url(ar.woff2);font-weight:100 900;font-stretch:62% 125%}
+.reel{background:#08070c;color:#fff}.sh{position:absolute;inset:0;overflow:hidden;visibility:hidden}
+.room{position:absolute;inset:0;perspective:2200px;background:radial-gradient(900px 700px at 0% 40%,#7a431d 0,#3b2015 45%,transparent 75%),radial-gradient(1000px 900px at 100% 25%,#35226e 0,#1a1238 50%,transparent 80%),#0c0a12}
+.cam{position:absolute;inset:0;transform-style:preserve-3d;transform-origin:50% 48%}
+.desk{position:absolute;left:-400px;right:-400px;top:1385px;height:900px;background:linear-gradient(#5a3216,#2b170b 40%,#120a07);box-shadow:0 -2px 0 #8a532a55}
+.desk:after{content:'';position:absolute;left:560px;right:560px;top:0;height:330px;background:radial-gradient(closest-side at 50% 0,var(--glow),transparent);opacity:.55}
+.halo{position:absolute;left:-200px;right:-200px;top:380px;height:1200px;background:radial-gradient(closest-side,var(--glow),transparent);opacity:.5}
+.stand{transform:translateZ(20px);position:absolute;left:460px;top:1260px;width:160px;height:150px;background:linear-gradient(90deg,#17171c,#3b3b45 45%,#141418)}.foot2{position:absolute;left:330px;top:1398px;width:420px;height:26px;border-radius:10px;background:linear-gradient(#4a4a55,#1a1a20)}
+.mon{position:absolute;left:-30px;top:600px;width:1140px;height:668px;border-radius:26px;background:#050506;padding:18px;box-shadow:0 0 0 3px #2c2c34,0 40px 90px #000b;transform:translateZ(110px) rotateY(-6deg) rotateX(1deg)}
+.scr{width:1104px;height:632px;overflow:hidden;border-radius:10px;position:relative}.scr>div{width:1600px;height:916px;transform:scale(.69);transform-origin:0 0;position:relative;overflow:hidden}
+.scr:after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,#fff2 0,transparent 32%)}
+.kb{position:absolute;left:210px;top:1470px;width:660px;height:150px;transform:perspective(700px) rotateX(48deg);background:#1a1a20;border-radius:18px;padding:12px;display:grid;grid-template-columns:repeat(14,1fr);gap:7px;box-shadow:0 20px 30px #0009}.kb i{background:linear-gradient(#34343e,#25252d);border-radius:6px}
+.mug{position:absolute;left:905px;top:1360px;width:120px;height:135px;border-radius:12px 12px 34px 34px;background:linear-gradient(90deg,#0c0c10,#33333c 40%,#101014)}.mug:after{content:'';position:absolute;right:-42px;top:28px;width:48px;height:62px;border:13px solid #202027;border-radius:0 30px 30px 0;border-left:0}
+.pov{position:absolute;left:70px;right:70px;top:260px;text-align:center;font:700 74px/1.1 'Bricolage Grotesque';letter-spacing:-1.5px;text-shadow:0 4px 30px #000c}
+.grain{position:absolute;inset:-200px;opacity:.09;mix-blend-mode:overlay;pointer-events:none}.vig{position:absolute;inset:0;background:radial-gradient(80% 65% at 50% 48%,transparent 55%,#000a);pointer-events:none}
+.B{font-family:var(--ff);font-stretch:var(--fs,100%)}.logo{display:inline-flex;align-items:center;gap:.28em;font-weight:var(--fw);letter-spacing:-.045em;line-height:1;white-space:nowrap}.logo svg{width:.92em;height:.92em}
+.ctr{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.sel{position:relative;padding:50px 60px;border:3px solid #fffc}.sel i{position:absolute;width:20px;height:20px;background:#fff}.sel i:nth-of-type(1){left:-11px;top:-11px}.sel i:nth-of-type(2){right:-11px;top:-11px}.sel i:nth-of-type(3){left:-11px;bottom:-11px}.sel i:nth-of-type(4){right:-11px;bottom:-11px}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:44px 64px;font-size:30px;font-weight:600}
+.btn{display:inline-block;border-radius:80px;font-weight:700;white-space:nowrap}
+.ph{position:absolute;left:50%;top:50%;width:560px;height:1160px;margin:-580px 0 0 -280px;transform-style:preserve-3d}.ph .bd{position:absolute;inset:0;border-radius:84px;background:#2a2a31}.ph .fr{position:absolute;inset:0;border-radius:84px;background:#050507;padding:17px;box-shadow:inset 0 0 0 4px #7b7b88}
+.ph .in{width:100%;height:100%;border-radius:68px;overflow:hidden;position:relative}.isl{position:absolute;left:50%;top:22px;width:150px;height:42px;margin-left:-75px;border-radius:30px;background:#000;z-index:3}
+.tile{border-radius:34px;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center}

@@ -82,10 +82,33 @@ def api(method, path, **params):
     return data
 
 
+def wait_ready(cid, token, what, tries=30):
+    """Väntar tills Instagram har hämtat och bearbetat mediet."""
+    for _ in range(tries):
+        status = api("GET", cid, fields="status_code", access_token=token).get("status_code")
+        if status == "FINISHED":
+            return
+        if status in ("ERROR", "EXPIRED"):
+            sys.exit(f"Containern misslyckades: {status} (kolla att {what} är publik och har rätt format)")
+        time.sleep(5)
+    sys.exit(f"Timeout: Instagram blev inte klar med {what}.")
+
+
 def publish(post):
     user_id = os.environ["IG_USER_ID"]
     token = os.environ["IG_ACCESS_TOKEN"]
-    if post.get("video"):
+    if post.get("images"):  # karusell: 2–10 bilder som sveps
+        media_url = f"{image_base_url()}/{post['images'][0]}"
+        children = []
+        for path in post["images"]:
+            c = api("POST", f"{user_id}/media", image_url=f"{image_base_url()}/{path}",
+                    is_carousel_item="true", access_token=token)["id"]
+            wait_ready(c, token, path)
+            children.append(c)
+        container = api("POST", f"{user_id}/media", media_type="CAROUSEL", children=",".join(children),
+                        caption=post["caption"], access_token=token)
+        tries = 30
+    elif post.get("video"):
         media_url = f"{image_base_url()}/{post['video']}"
         container = api("POST", f"{user_id}/media", media_type="REELS", video_url=media_url,
                         share_to_feed="true", caption=post["caption"], access_token=token)
@@ -95,19 +118,10 @@ def publish(post):
         container = api("POST", f"{user_id}/media", image_url=media_url,
                         caption=post["caption"], access_token=token)
         tries = 30
-    image_url = media_url
     cid = container["id"]
 
     # 2. Vänta tills Instagram har hämtat och bearbetat mediet
-    for _ in range(tries):
-        status = api("GET", cid, fields="status_code", access_token=token).get("status_code")
-        if status == "FINISHED":
-            break
-        if status in ("ERROR", "EXPIRED"):
-            sys.exit(f"Containern misslyckades: {status} (kolla att {image_url} är publik och har rätt format)")
-        time.sleep(5)
-    else:
-        sys.exit("Timeout: Instagram blev inte klar med bilden.")
+    wait_ready(cid, token, media_url, tries)
 
     # 3. Publicera
     result = api("POST", f"{user_id}/media_publish", creation_id=cid, access_token=token)

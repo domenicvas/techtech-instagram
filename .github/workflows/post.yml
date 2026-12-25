@@ -40,12 +40,21 @@ jobs:
           DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
         run: python scripts/post.py
 
+      - name: Hämta gillningar och kommentarer
+        if: ${{ github.event_name == 'schedule' }}
+        continue-on-error: true
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: python scripts/stats.py
+
       - name: Spara att inlägget är postat
         run: |
-          if ! git diff --quiet posts/queue.json; then
+          git add posts/queue.json
+          [ -f posts/stats.json ] && git add posts/stats.json
+          if ! git diff --cached --quiet; then
             git config user.name "instagram-bot"
             git config user.email "instagram-bot@users.noreply.github.com"
-            git add posts/queue.json
             git commit -m "Postat på Instagram"
             git push
           fi

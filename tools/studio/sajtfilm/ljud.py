@@ -1,0 +1,60 @@
+import sys,subprocess,numpy as np
+sys.path.insert(0,'/home/claude/techtech-instagram/tools/studio'); import musik as m
+m.D=13.0;m.N=int(m.SR*13);from musik import *
+N=m.N;n=sys.argv[1];rng=np.random.default_rng({'hus':1,'klocka':2,'bulle':3}[n]);dr,mu,wet,sub,fx=[m.Bus() for _ in range(5)]
+def pluck(k,l=1.2,b=2600):  # mjuk sträng (Karplus-Strong)
+    p=int(SR/hz(k));buf=f(rng.uniform(-1,1,p*4),'low',b)[-p:];L=int(l*SR);y=np.zeros(L+p);y[:p]=buf
+    for i in range(p,L+p,p-1):
+        e=min(p-1,L+p-i);y[i:i+e]=.4985*(y[i-p:i-p+e]+y[i-p+1:i-p+1+e])
+    y=y[p:];return y*adsr(len(y),.002,.2)/max(.01,np.abs(y).max())
+def knock(a=310):t=T(.12);return (np.sin(2*np.pi*a*t)*np.exp(-t*55)+.6*np.sin(2*np.pi*a*2.4*t)*np.exp(-t*90)+f(rng.standard_normal(len(t)),'low',2500)*np.exp(-t*160)*.5)
+def tick(a=3800):t=T(.03);return f(rng.standard_normal(len(t)),'band',[a*.6,a*1.5])*np.exp(-t*260)
+def bell(k,l=1.6):t=T(l);w=2*np.pi*hz(k)*t;return (np.sin(w)+.45*np.sin(2.76*w)*np.exp(-t*7)+.2*np.sin(5.4*w)*np.exp(-t*13))*np.exp(-t*3.2)*adsr(len(t),.001,.1)
+def pad(ns,q,l,g,c0=600,c1=1800):x=sum(saws(k,l,5,.09) for k in ns);x=sweep(x,c0,c1)*adsr(len(x),.35,.5)[:,None];mu.add(x,q,g);wet.add(x,q,g*.8)
+def bas(k,q,l,g=.36):x=T(l);y=np.tanh(1.5*np.sin(2*np.pi*hz(k)*x)+.25*np.sin(4*np.pi*hz(k)*x))*adsr(len(x),.008,.08);sub.add(y,q,g)
+sc={'hus':[1.5,3.9,6.5],'klocka':[1.5,4.3,7.2],'bulle':[1.6,4.1,6.9]}[n];END=10.4
+for a in sc:fx.add(whoosh(.9),a+.05,.10)
+if n=='hus':   # luftig gitarr, 100 bpm, träknackar när delarna landar
+    b=.3;ch=[(38,[62,66,69,73]),(35,[59,62,66,69]),(43,[59,62,67,71]),(45,[61,64,69,71])]
+    for i in range(35):
+        q=i*b;r,c=ch[(i//8)%4];s=i%8;y=pluck(c[[0,2,1,3,2,1,3,2][s]]+(12 if s in(3,6) else 0),1.3);mu.add(y,q,.27,.45*(-1)**i);wet.add(y,q,.16)
+        if s==0:pad([k for k in c],q,2.5,.04);bas(r,q,1.0)
+        if s==5:bas(r+7,q,.4,.26)
+        if q>=1.5 and s%4==0:dr.add(kick(.3,90,50),q,.42)
+        if q>=3.9:dr.add(hat(80),q,.09,.3);(s%4==2) and (dr.add(clap(),q,.16),wet.add(clap(),q,.12))
+    for u in(.10,.16,.2,.235,.27,.3,.32,.344,.368,.40,.43,.46,.48,.54,.64,.69):fx.add(knock(rng.choice([250,310,380])),u*9.2+.36,.34,rng.uniform(-.4,.4))
+    y=bell(86,2);fx.add(y,7.7,.10);wet.add(y,7.7,.14);root=[38,50,57,62,66,69,73]
+elif n=='klocka':  # tickande, mörk och elegant, 120 bpm
+    ch=[(33,[57,60,64,71]),(29,[57,60,65,72]),(36,[55,60,64,71]),(31,[55,59,62,69])]
+    for i in range(21):fx.add(tick(4200 if i%2 else 3300),i*.5,.55,.25*(-1)**i);wet.add(tick(),i*.5,.12)
+    for i in range(84):
+        q=i*.125;r,c=ch[int(q//2)%4];s=i%16
+        if s==0:pad(c,q,2.1,.055,400,1500)
+        if q>=1.5 and s in(0,3,6,8,11,14):y=epiano(c[[0,3,1,2,3,1][[0,3,6,8,11,14].index(s)]]+12,.6);mu.add(y,q,.12);wet.add(y,q,.12)
+        if q>=1.5 and s in(0,3,8,11):bas(r+12*(s==11),q,.3 if s!=3 else .15,.36)
+        if q>=4.25:
+            if i%4==0:dr.add(kick(.32,110,46),q,.5)
+            if i%4==2:dr.add(hat(50),q,.13,.3)
+    for g in range(26):fx.add(tick(6000),4.2+g*.09,.16,rng.uniform(-.6,.6))
+    y=riser(1.2);fx.add(y,1.6,.06);fx.add(knock(900),8.95,.3);root=[33,45,57,60,64,67,71]
+else:  # varm jazzig swing, 92 bpm, ugnspling
+    b=60/92/2;ch=[(41,[57,60,64,67]),(40,[55,59,62,66]),(38,[57,60,65,69]),(43,[53,57,59,64])]
+    for i in range(32):
+        q=i*b+(b*.3 if i%2 else 0);r,c=ch[(i//8)%4];s=i%8
+        if s in(0,3,6):
+            for k in c:y=epiano(k,.9 if s!=3 else .4);mu.add(y,q+rng.uniform(0,.012),.10);wet.add(y,q,.05)
+        if s in(0,2,4,6):bas([r,r+4,r+7,r+9][s//2],i*b,.3,.36)
+        if q>=1.6:
+            if s in(0,5):dr.add(kick(.3,95,52),q,.5)
+            if s in(2,6):y=snare();dr.add(y,q,.25);wet.add(y,q,.1)
+            dr.add(hat(75),q,.12 if s%2==0 else .07,-.3)
+        if i in(9,11,12,14,17,19,20,22,25,27):y=pluck(c[i%4]+24,.7,5000);mu.add(y,q,.17,.3);wet.add(y,q,.14)
+    y=bell(88,2);fx.add(y,5.3,.2);wet.add(y,5.3,.2)
+    for g in range(34):y=tick(7500);fx.add(y,5.4+rng.uniform(0,2.4),.22,rng.uniform(-.7,.7))
+    root=[41,53,57,60,64,67,72]
+for i,k in enumerate(root):  # slutackord
+    y=(pluck(k,2.4) if n=='hus' else epiano(k,2.5));mu.add(y,END+.02*i,.22);wet.add(y,END,.16)
+bas(root[0],END,1.8,.4);dr.add(boom(2),END,.22)
+t=np.arange(N)/SR;g=np.where((t>END-.12)&(t<END),.25,1)[:,None]
+R=rev(f(wet.x,"high",220),1.8);y=(dr.x+mu.x+sub.x)*g+fx.x+R*.9;y=f(y,"high",32);y/=np.percentile(np.abs(y),99.7);y=np.tanh(y*.85);k=int(.5*SR);y[-k:]*=np.linspace(1,0,k)[:,None];y*=.89/np.abs(y).max()
+subprocess.run(["ffmpeg","-v","error","-y","-f","s16le","-ar",str(SR),"-ac","2","-i","-","-af","loudnorm=I=-14:TP=-1.2:LRA=9","-ar","44100",f"{n}.wav"],input=(y*32767).astype("<i2").tobytes(),check=True)
