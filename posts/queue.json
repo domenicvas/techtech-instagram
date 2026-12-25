@@ -766,7 +766,7 @@
     "slot": "20:00",
     "image": "posts/images/nyar-07.jpg",
     "caption": "Gott nytt år från oss på Tech & Tech! 🎆\n\nTack för att du följer oss. Vi ses 2027!\n\n#gottnyttår #nyår #göteborg #hemsida #webbdesign",
-    "approved": true,
+    "approved": false,
     "posted_at": null,
     "media_id": null
   },
@@ -882,7 +882,7 @@
     "image": "posts/images/v2026-53-r-tech-ror.jpg",
     "video": "posts/videos/v2026-53-r-tech-ror.mp4",
     "caption": "Rörmokaren bad om en enkel hemsida. Vi tog i lite extra. 🔧\n\nVilken bransch ska vi göra en hemsida för nästa gång? Skriv i kommentarerna.\n\n(Rörelius är ett påhittat företag, designen är vår.)\n\n👉 techtech.se (länk i bio). Vi finns i Göteborg och jobbar med företag i hela Sverige.\n\n#hemsida #webbdesign #göteborg #sverige #rörmokare",
-    "approved": true,
+    "approved": false,
     "posted_at": null,
     "media_id": null
   },
@@ -893,7 +893,7 @@
     "image": "posts/images/v2026-53-r-tech-tak.jpg",
     "video": "posts/videos/v2026-53-r-tech-tak.mp4",
     "caption": "Takläggaren ville ha en liten hemsida. Så här blev den. 🏠\n\nTagga en hantverkare som behöver en ny hemsida.\n\n(Takvinge är ett påhittat företag, designen är vår.)\n\n👉 techtech.se (länk i bio). Vi finns i Göteborg och jobbar med företag i hela Sverige.\n\n#hemsida #webbdesign #göteborg #stockholm #takläggare",
-    "approved": true,
+    "approved": false,
     "posted_at": null,
     "media_id": null
   },
@@ -904,7 +904,7 @@
     "image": "posts/images/v2026-53-r-tech-korv.jpg",
     "video": "posts/videos/v2026-53-r-tech-korv.mp4",
     "caption": "Även en korvkiosk kan ha en riktigt snygg hemsida. 🌭\n\nVilket ställe i din stad borde få en ny hemsida? Skriv i kommentarerna.\n\n(Kajkorv är ett påhittat företag, designen är vår.)\n\n👉 techtech.se (länk i bio). Vi finns i Göteborg och jobbar med företag i hela Sverige.\n\n#hemsida #webbdesign #göteborg #malmö #restaurang",
-    "approved": true,
+    "approved": false,
     "posted_at": null,
     "media_id": null
   }
