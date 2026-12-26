@@ -26,6 +26,16 @@ elif name=='klocka':  # mörk valnöt, kväll, lampljus
     for a,L,wi in ((1.0,.2,.016),(2.6,.14,.022)): box((L,wi,.006),W+Vector((math.cos(a)*L/2,math.sin(a)*L/2,.073)),st,rot=(0,0,a))
     for i in range(12): a=i*math.pi/6; box((.04,.012,.005),W+Vector((math.cos(a)*.21,math.sin(a)*.21,.07)),st,rot=(0,0,a))
     cam((.2,-7.3,3.35),(-.08,.35,.98),52,2.4,(0,.9,1.1))
+elif name=='blomma':  # ljusblå vägg, vitt bord, korallfärgade pioner
+    world((.86,.92,1),.5); d=noise(mat('d','#f1ece4',.35,Coat_Weight=.25,Coat_Roughness=.2),'#e9e2d8','#f7f3ec',1.6,8,.5); box((16,11.6,.3),(0,-.7,-.15),d,.05)
+    w=noise(mat('w','#8fb4d6',.9),'#83a9cd','#9cbedd',1.0,6,.4,(1,1,1),.12); box((16,.2,10),(0,5.1,4),w)
+    r=laptop('#dfe0e4','#e9e9ec',glow='#f6eef4',gs=1.0); r[0].rotation_euler=(0,0,math.radians(-5)); sun((.8,.7,-.85),3.7,(1,.92,.8),.04); area((-6,-3,6),(0,0,0),5,330,(.95,.97,1)); area((5,-4,3),(0,0,1),4,80,(1,.93,.9)); leafshade(11,26,(-3.4,-1.5,4.5),1.5)
+    import blomma_ as B
+    vas=mat('vas','#2f5fae',.12,Coat_Weight=1); cyl(.40,1.15,(2.15,2.6,.575),vas,.08,64,r2=.27)
+    for i,(x,y,z,a,b,o,c) in enumerate(((2.05,2.6,2.55,.05,-.12,1,None),(2.62,2.75,2.25,.1,.42,.85,1),(1.62,2.7,2.15,.0,-.42,.6,2))):
+        f=B.build(o,(x,y,z),.52,('#b3202f','#ff6a4d','#ffb394') if c is None else (('#a81f4c','#f2639a','#ffd0df') if c==1 else ('#e0a03a','#ffd98a','#fff3d6')),stem=2.4,seed=i+3); f.rotation_euler=(a+.35,b,i)
+    f=B.build(1,(.86,-1.98,.55),.40,('#b3202f','#ff6a4d','#ffb394'),stem=3.6,leaf=.8,seed=9); f.rotation_euler=(math.radians(69),0,math.radians(74))
+    cam((-.2,-7.3,3.35),(.08,.35,.98),52,3.0,(0,.9,1.1))
 else:  # bageri: varmt trä, mjöl, fönsterljus från höger
     world((1,.86,.75),.4); d=noise(mat('d','#c08e5c',.5),'#a8713f','#d3a26e',1.6,12,1.0,(1.1,8,1),.2); box((16,11.6,.3),(0,-.7,-.15),d,.05)
     w=noise(mat('w','#e3a68f',.9),'#d58f76','#e2a48c',1.0,6,.4,(1,1,1),.12); box((16,.2,10),(0,5.1,4),w)

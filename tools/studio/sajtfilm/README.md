@@ -8,4 +8,4 @@ Rubriken i filmen säger alltid rakt ut vad man ser, och "Exempelsajt av Tech & 
 - Gäller även högtider. Nyår, påsk, midsommar och så vidare får en egen sajtfilm, aldrig en grafikbild.
 - Inga karuseller, textbilder, skämtbilder, färgglada grafikreels eller filmer med mörkt rum och platt grafik (tech-ror, tech-tak, tech-korv och v2026-53-*). De är pausade och ska inte slås på igen.
 - Rörmokare, takläggare och restaurang får gärna göras om i den här stilen.
-- Påfyllningen den 27 december 2026: gör en av filmerna för nyårsafton (date 2026-12-31) och fyll dagarna från 28 december.
+- Från 26 december 2026 görs en ny film varje dag, en per dag i flödet kl. 16. Filmen till 31 december ska ha nyårstema.

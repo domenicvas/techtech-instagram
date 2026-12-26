@@ -1,7 +1,7 @@
 import sys,subprocess,numpy as np
 sys.path.insert(0,'/home/claude/techtech-instagram/tools/studio'); import musik as m
 m.D=13.0;m.N=int(m.SR*13);from musik import *
-N=m.N;n=sys.argv[1];rng=np.random.default_rng({'hus':1,'klocka':2,'bulle':3}[n]);dr,mu,wet,sub,fx=[m.Bus() for _ in range(5)]
+N=m.N;n=sys.argv[1];rng=np.random.default_rng({'hus':1,'klocka':2,'bulle':3,'blomma':4}[n]);dr,mu,wet,sub,fx=[m.Bus() for _ in range(5)]
 def pluck(k,l=1.2,b=2600):  # mjuk sträng (Karplus-Strong)
     p=int(SR/hz(k));buf=f(rng.uniform(-1,1,p*4),'low',b)[-p:];L=int(l*SR);y=np.zeros(L+p);y[:p]=buf
     for i in range(p,L+p,p-1):
@@ -12,7 +12,7 @@ def tick(a=3800):t=T(.03);return f(rng.standard_normal(len(t)),'band',[a*.6,a*1.
 def bell(k,l=1.6):t=T(l);w=2*np.pi*hz(k)*t;return (np.sin(w)+.45*np.sin(2.76*w)*np.exp(-t*7)+.2*np.sin(5.4*w)*np.exp(-t*13))*np.exp(-t*3.2)*adsr(len(t),.001,.1)
 def pad(ns,q,l,g,c0=600,c1=1800):x=sum(saws(k,l,5,.09) for k in ns);x=sweep(x,c0,c1)*adsr(len(x),.35,.5)[:,None];mu.add(x,q,g);wet.add(x,q,g*.8)
 def bas(k,q,l,g=.36):x=T(l);y=np.tanh(1.5*np.sin(2*np.pi*hz(k)*x)+.25*np.sin(4*np.pi*hz(k)*x))*adsr(len(x),.008,.08);sub.add(y,q,g)
-sc={'hus':[1.5,3.9,6.5],'klocka':[1.5,4.3,7.2],'bulle':[1.6,4.1,6.9]}[n];END=10.4
+sc={'hus':[1.5,3.9,6.5],'klocka':[1.5,4.3,7.2],'blomma':[1.5,4.0,6.8],'bulle':[1.6,4.1,6.9]}[n];END=10.4
 for a in sc:fx.add(whoosh(.9),a+.05,.10)
 if n=='hus':   # luftig gitarr, 100 bpm, träknackar när delarna landar
     b=.3;ch=[(38,[62,66,69,73]),(35,[59,62,66,69]),(43,[59,62,67,71]),(45,[61,64,69,71])]
@@ -37,6 +37,21 @@ elif n=='klocka':  # tickande, mörk och elegant, 120 bpm
             if i%4==2:dr.add(hat(50),q,.13,.3)
     for g in range(26):fx.add(tick(6000),4.2+g*.09,.16,rng.uniform(-.6,.6))
     y=riser(1.2);fx.add(y,1.6,.06);fx.add(knock(900),8.95,.3);root=[33,45,57,60,64,67,71]
+elif n=='blomma':  # vals i 3/4 med harpa och mjuka strakar, 108 bpm
+    b=60/108;ch=[(43,[55,59,62,66]),(40,[55,59,64,67]),(36,[55,60,64,71]),(38,[54,57,62,69])]
+    for i in range(19):
+        q=i*b
+        if q>END-.1:break
+        k=(i//3)%4;r,c=ch[k];s=i%3
+        if s==0:pad(c,q,3*b+.2,.075,500,1500+q*130);bas(r,q,b*1.6,.32)
+        elif q>=1.5:
+            for z in c[1:]:y=pluck(z,.5,3500);mu.add(y,q+rng.uniform(0,.01),.09,.2);wet.add(y,q,.05)
+        for h in range(2 if q<4 else 3):  # harpa
+            z=(c+[c[0]+12,c[1]+12,c[2]+12])[(i*2+h)%7]+12;t0=q+h*b/(2 if q<4 else 3);y=pluck(z,1.5,5200);mu.add(y,t0,.20,.6*np.sin(i+h));wet.add(y,t0,.20)
+        if q>=4 and s==0:dr.add(kick(.3,80,48),q,.35)
+        if q>=4 and s:dr.add(hat(90),q,.08,.35)
+    for j in range(14):y=pluck([67,69,71,74,76,79,81,83,86,88,91,93,95,98][j],1.4,7000);fx.add(y,6.0+j*.07,.10,-.6+j*.09);wet.add(y,6.0+j*.07,.14)
+    root=[43,55,59,62,67,71,74]
 else:  # varm jazzig swing, 92 bpm, ugnspling
     b=60/92/2;ch=[(41,[57,60,64,67]),(40,[55,59,62,66]),(38,[57,60,65,69]),(43,[53,57,59,64])]
     for i in range(32):
@@ -53,7 +68,7 @@ else:  # varm jazzig swing, 92 bpm, ugnspling
     for g in range(34):y=tick(7500);fx.add(y,5.4+rng.uniform(0,2.4),.22,rng.uniform(-.7,.7))
     root=[41,53,57,60,64,67,72]
 for i,k in enumerate(root):  # slutackord
-    y=(pluck(k,2.4) if n=='hus' else epiano(k,2.5));mu.add(y,END+.02*i,.22);wet.add(y,END,.16)
+    y=(pluck(k,2.4) if n in('hus','blomma') else epiano(k,2.5));mu.add(y,END+.02*i,.22);wet.add(y,END,.16)
 bas(root[0],END,1.8,.4);dr.add(boom(2),END,.22)
 t=np.arange(N)/SR;g=np.where((t>END-.12)&(t<END),.25,1)[:,None]
 R=rev(f(wet.x,"high",220),1.8);y=(dr.x+mu.x+sub.x)*g+fx.x+R*.9;y=f(y,"high",32);y/=np.percentile(np.abs(y),99.7);y=np.tanh(y*.85);k=int(.5*SR);y[-k:]*=np.linspace(1,0,k)[:,None];y*=.89/np.abs(y).max()

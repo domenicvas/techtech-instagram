@@ -907,5 +907,16 @@
     "approved": false,
     "posted_at": null,
     "media_id": null
+  },
+  {
+    "id": "sajt-blommor",
+    "date": "2026-12-27",
+    "slot": "16:00",
+    "image": "posts/images/sajt-blommor.jpg",
+    "video": "posts/videos/sajt-blommor.mp4",
+    "caption": "På den här hemsidan slår blomman ut medan du scrollar. 🌸\n\nSå kan en hemsida visa vad en blomsterbutik säljer. Vi på Tech & Tech finns i Göteborg och jobbar med företag i hela Sverige, bland annat i Borås, Jönköping och Västerås.\n\nVill du ha en sådan hemsida? Begär offert på techtech.se (länk i bio).\n\nDet här är en exempelsajt. Blomsterbutiken är påhittad.\n\n#hemsida #webbdesign #göteborg #sverige #blommor",
+    "approved": true,
+    "posted_at": null,
+    "media_id": null
   }
 ]

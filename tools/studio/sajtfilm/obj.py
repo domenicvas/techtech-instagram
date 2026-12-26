@@ -90,6 +90,11 @@ elif name=='hus':
         S.data.energy=4*(1-n)+.12*n; S.data.color=(1*(1-n)+.5*n,.9*(1-n)+.65*n,.76*(1-n)+1*n); A.data.energy=260*(1-n)+70*n; A.data.color=(.9-.45*n,.95-.3*n,1); bg.inputs[1].default_value=.55*(1-n)+.22*n; bg.inputs[0].default_value=(.8-.5*n,.88-.4*n,1,1); lb.inputs['Emission Strength'].default_value=7*n
         for l in il: l.energy=55*n
         out(s,i)
+elif name=='blomma':
+    import blomma_ as B
+    for i in frames:
+        u=i/(N-1); s=setup(); world((.95,.96,1),.6); area((-4,-4,6),(0,0,.3),3,430,(1,.97,.93)); area((5,-1,3),(0,0,.3),2,230,(1,.85,.75)); area((0,5,4),(0,0,.4),3,300,(1,.9,.95)); op=io(seg(u,.10,.80))
+        R=B.build(op,(0,0,.25-.05*op),1.32,stem=5.2,seed=2); R.rotation_euler=(Matrix.Rotation(math.radians(24+18*op),3,'X')@Matrix.Rotation(math.radians(-25+70*u),3,'Z')).to_euler(); cam((0,-11,1.0),(0,0,.0),80); out(s,i)
 else:
     import bulle_
     for i in frames:
