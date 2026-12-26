@@ -1,7 +1,7 @@
 import sys,subprocess,numpy as np
 sys.path.insert(0,'/home/claude/techtech-instagram/tools/studio'); import musik as m
 m.D=13.0;m.N=int(m.SR*13);from musik import *
-N=m.N;n=sys.argv[1];rng=np.random.default_rng({'hus':1,'klocka':2,'bulle':3,'blomma':4}[n]);dr,mu,wet,sub,fx=[m.Bus() for _ in range(5)]
+N=m.N;n=sys.argv[1];rng=np.random.default_rng({'hus':1,'klocka':2,'bulle':3,'blomma':4,'hjul':5}[n]);dr,mu,wet,sub,fx=[m.Bus() for _ in range(5)]
 def pluck(k,l=1.2,b=2600):  # mjuk sträng (Karplus-Strong)
     p=int(SR/hz(k));buf=f(rng.uniform(-1,1,p*4),'low',b)[-p:];L=int(l*SR);y=np.zeros(L+p);y[:p]=buf
     for i in range(p,L+p,p-1):
@@ -12,7 +12,7 @@ def tick(a=3800):t=T(.03);return f(rng.standard_normal(len(t)),'band',[a*.6,a*1.
 def bell(k,l=1.6):t=T(l);w=2*np.pi*hz(k)*t;return (np.sin(w)+.45*np.sin(2.76*w)*np.exp(-t*7)+.2*np.sin(5.4*w)*np.exp(-t*13))*np.exp(-t*3.2)*adsr(len(t),.001,.1)
 def pad(ns,q,l,g,c0=600,c1=1800):x=sum(saws(k,l,5,.09) for k in ns);x=sweep(x,c0,c1)*adsr(len(x),.35,.5)[:,None];mu.add(x,q,g);wet.add(x,q,g*.8)
 def bas(k,q,l,g=.36):x=T(l);y=np.tanh(1.5*np.sin(2*np.pi*hz(k)*x)+.25*np.sin(4*np.pi*hz(k)*x))*adsr(len(x),.008,.08);sub.add(y,q,g)
-sc={'hus':[1.5,3.9,6.5],'klocka':[1.5,4.3,7.2],'blomma':[1.5,4.0,6.8],'bulle':[1.6,4.1,6.9]}[n];END=10.4
+sc={'hus':[1.5,3.9,6.5],'klocka':[1.5,4.3,7.2],'blomma':[1.5,4.0,6.8],'bulle':[1.6,4.1,6.9],'hjul':[1.5,4.0,6.8]}[n];END=10.4
 for a in sc:fx.add(whoosh(.9),a+.05,.10)
 if n=='hus':   # luftig gitarr, 100 bpm, träknackar när delarna landar
     b=.3;ch=[(38,[62,66,69,73]),(35,[59,62,66,69]),(43,[59,62,67,71]),(45,[61,64,69,71])]
@@ -52,6 +52,23 @@ elif n=='blomma':  # vals i 3/4 med harpa och mjuka strakar, 108 bpm
         if q>=4 and s:dr.add(hat(90),q,.08,.35)
     for j in range(14):y=pluck([67,69,71,74,76,79,81,83,86,88,91,93,95,98][j],1.4,7000);fx.add(y,6.0+j*.07,.10,-.6+j*.09);wet.add(y,6.0+j*.07,.14)
     root=[43,55,59,62,67,71,74]
+elif n=='hjul':  # drivande elektrofunk i e-moll, 112 bpm, metallklang och mutterdragare
+    b=60/112/4;ch=[(40,[59,62,66,71]),(36,[59,64,67,71]),(45,[60,64,67,72]),(47,[59,63,66,69])]
+    def clank(a=520):t=T(.5);w=2*np.pi*a*t;return (np.sin(w)+.7*np.sin(2.41*w)*np.exp(-t*9)+.5*np.sin(3.87*w)*np.exp(-t*14)+.3*np.sin(5.9*w)*np.exp(-t*22))*np.exp(-t*7)+f(rng.standard_normal(len(t)),'band',[1500,7000])*np.exp(-t*90)*.6
+    def drill(l=.42):t=T(l);x=f(rng.standard_normal(len(t)),'band',[300,3200]);am=.55+.45*np.sign(np.sin(2*np.pi*38*t));return np.tanh(2*x*am)*adsr(len(t),.01,.06)*.5
+    for i in range(int(END/b)):
+        q=i*b;r,c=ch[int(q//(16*b))%4];s=i%16
+        if s==0:pad(c,q,16*b+.1,.045,450,1400+q*90)
+        if s in(0,3,6,10,12,14):bas(r+(12 if s in(6,14) else 0),q,b*(2.6 if s in(0,10) else 1.4),.38)
+        if q>=1.5 and s%2==0 and s not in(4,12):y=pluck(c[[0,1,2,3,2,1][s//2%6]]+12,.32,3200);mu.add(y,q,.15,.5*(-1)**(s//2));wet.add(y,q,.07)
+        if q>=1.5 and s%4==0:dr.add(kick(.3,120,48),q,.5)
+        if q>=3.9:
+            dr.add(hat(95 if s%2 else 55),q,.07 if s%2 else .11,.3)
+            if s in(4,12):y=clap();dr.add(y,q,.22);wet.add(y,q,.12)
+    for tt,a in((2.54,420),(3.67,330)):y=clank(a);fx.add(y,tt,.30,rng.uniform(-.3,.3));wet.add(y,tt,.15)
+    for g in range(22):tt=3.5+rng.uniform(0,1.2);y=tick(7000);fx.add(y,tt,.25,rng.uniform(-.7,.7))
+    for k in range(5):tt=5.28+.17*k;fx.add(drill(.4),tt,.22,-.4+.2*k);fx.add(clank(900),tt+.4,.10)
+    y=riser(1.4);fx.add(y,5.2,.05);root=[40,52,59,62,66,71,74]
 else:  # varm jazzig swing, 92 bpm, ugnspling
     b=60/92/2;ch=[(41,[57,60,64,67]),(40,[55,59,62,66]),(38,[57,60,65,69]),(43,[53,57,59,64])]
     for i in range(32):

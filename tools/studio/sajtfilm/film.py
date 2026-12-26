@@ -1,14 +1,14 @@
 import sys,json,subprocess,numpy as np,cv2
 from playwright.sync_api import sync_playwright
 n=sys.argv[1];still=[float(x) for x in sys.argv[2].split(',')] if len(sys.argv)>2 else None
-TXT={'hus':('En hemsida där huset<br>byggs när du scrollar','#2b241a'),'klocka':('En hemsida där klockan<br>öppnas när du scrollar','#f6ead9'),'blomma':('En hemsida där blomman<br>slår ut när du scrollar','#17324d'),'bulle':('En hemsida där bullen<br>gräddas när du scrollar','#3d1508')}[n]
+TXT={'hus':('En hemsida där huset<br>byggs när du scrollar','#2b241a'),'klocka':('En hemsida där klockan<br>öppnas när du scrollar','#f6ead9'),'blomma':('En hemsida där blomman<br>slår ut när du scrollar','#17324d'),'bulle':('En hemsida där bullen<br>gräddas när du scrollar','#3d1508'),'hjul':('En hemsida där hjulet<br>monteras när du scrollar','#14171b')}[n]
 AL='right' if n=='klocka' else 'left';W,H=1080,1920;DUR,END=13.0,10.4
 st=cv2.imread(f'{n}_100.png').astype(np.float32);sh,sw=st.shape[:2]
 c=np.float32([[x*sw,y*sh] for x,y in json.load(open(f'{n}_c.json'))]);SW,SH=1280,800
 Hs=cv2.getPerspectiveTransform(np.float32([[0,0],[SW,0],[SW,SH],[0,SH]]),c)
 glow=np.zeros((sh//4,sw//4),np.float32);cv2.fillConvexPoly(glow,np.int32(c/4),1.);glow=cv2.GaussianBlur(glow,(0,0),38)
 glare=np.zeros((SH,SW),np.float32);cv2.fillConvexPoly(glare,np.int32([[0,0],[SW*.42,0],[SW*.12,SH],[0,SH]]),1.);glare=cv2.GaussianBlur(glare,(0,0),26)*9
-one=np.ones((SH,SW),np.float32)*255;io=lambda x:(lambda x:x*x*(3-2*x))(min(1,max(0,x)))
+one=np.ones((SH,SW),np.float32)*255;yy=np.arange(H,dtype=np.float32)[:,None,None];SCR=np.clip((610-yy)/170,0,1)*.62*np.ones((1,W,1),np.float32);io=lambda x:(lambda x:x*x*(3-2*x))(min(1,max(0,x)))
 with sync_playwright() as p:
     b=p.chromium.launch(args=["--allow-file-access-from-files"])
     o=b.new_page(viewport={"width":W,"height":H});F="@font-face{font-family:BG;src:url(file:///home/claude/sajt/f/bg.woff2);font-weight:200 800}"
@@ -24,7 +24,9 @@ with sync_playwright() as p:
         f=cv2.warpPerspective(st,M,(W,H),flags=cv2.INTER_CUBIC);G=cv2.warpPerspective(glow,M@np.diag([4,4,1]).astype(np.float32),(W,H),flags=cv2.INTER_LINEAR)
         f+=G[...,None]*mean*(.10 if n=='klocka' else .035);HH=M@Hs.astype(np.float32);q=cv2.warpPerspective(s,HH,(W,H),flags=cv2.INTER_LINEAR);a=cv2.warpPerspective(one,HH,(W,H),flags=cv2.INTER_LINEAR)/255
         a=cv2.GaussianBlur(a,(0,0),.7)[...,None];f=f*(1-a)+q*a
-        k=1-io((t-END+.1)/.3);al=A[...,3:]/255*k;f=f*(1-al)+A[...,:3]*al
+        k=1-io((t-END+.1)/.3)
+        if n=='hjul':f=f*(1-SCR*k)+np.float32([206,209,212])*SCR*k
+        al=A[...,3:]/255*k;f=f*(1-al)+A[...,:3]*al
         if t>END-.1:
             d=io((t-END+.1)/.4);bl=cv2.GaussianBlur(cv2.resize(f,(270,480)),(0,0),7*d+.01);f=f*(1-d)+cv2.resize(bl,(W,H))*d*.30+np.float32([12,10,9])*d
             e=io((t-END-.05)/.35);al=B[...,3:]/255*e;BB=np.roll(B,int((1-e)*46),0);al=BB[...,3:]/255*e;f=f*(1-al)+BB[...,:3]*al

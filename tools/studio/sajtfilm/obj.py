@@ -54,6 +54,26 @@ if name=='klocka':
         for j,g in enumerate(G): g.rotation_euler=(0,0,u*9*(-1)**j*(.3/[.36,.25,.3,.21,.15][j]))
         for (h,a0),v in zip(H,(.2,1.4,6.28)): h.rotation_euler=(0,0,a0-u*v)
         out(s,i)
+elif name=='hjul':  # vinterhjul monteras: fälg, däck, dubbar, muttrar
+    import hjul_ as HJ
+    s=setup(); world((.78,.84,.92),.35); area((-5,-4,5),(0,0,0),3,700,(.92,.96,1)); area((5,-2,2.5),(0,0,0),1.2,520,(1,.78,.55),4); area((0,5,4),(0,0,0),4,520,(.8,.88,1)); area((-1,-9,3.5),(0,0,0),4,300)
+    P=HJ.empty('P'); C=HJ.empty('C',P); S=HJ.empty('S',C); R,G=HJ.build(C)
+    for k in('hub','rim','tyre'): G[k].parent=S
+    for e in G['nuts']: e.parent=S
+    rd=random.Random(5); ST=[(o,rd.uniform(.37,.45)) for o in G['studs']]
+    cam((0,-9.6,0),(0,0,0),88)
+    for i in frames:
+        u=i/(N-1); a=io(seg(u,.16,.27)); b=io(seg(u,.25,.39)); c=io(seg(u,.56,.69)); f=io(seg(u,.70,1))
+        G['rim'].location.z=1.05*(1-a); G['tyre'].location.z=2.0*(1-b)
+        for k,e in enumerate(G['nuts']):
+            q=io(seg(u,.56+.018*k,.66+.018*k)); e.location.z=e['z']+(.8+1.9*(1-io(seg(u,.25,.40))))*(1-q); e.rotation_euler=(0,0,-q*9)
+        for o,t0 in ST:
+            q=seg(u,t0,t0+.06); o.hide_render=q<0; q=eo(q); o.location.x=1.0+.35*(1-q)
+        C.location.z=-.5*(2.0*(1-b)+ (.8+1.9*(1-io(seg(u,.25,.40))))*(1-c))*.5
+        S.rotation_euler=(0,0,-(u*.6+f*4.2))
+        yaw=-60+36*f; P.rotation_euler=(Matrix.Rotation(math.radians(-14+6*f),3,'X')@Matrix.Rotation(math.radians(yaw),3,'Z')@Matrix.Rotation(math.radians(90),3,'X')).to_euler()
+        P.scale=((.9+.32*b+.06*f),)*3; P.location=(.05*(1-b),0,-.75*(1-b)-.13*(1-c)*b)
+        out(s,i)
 elif name=='hus':
     s=setup(); world((.8,.88,1),.55); S=sun((.75,.65,-.9),4,(1,.9,.76),.05); A=area((-5,-6,5),(0,0,1),5,260,(.9,.95,1))
     P=bpy.data.objects.new('P',None); bpy.context.collection.objects.link(P); con=noise(mat('con','#c9c6bf',.8),'#b9b6af','#d5d2cb',4); gr=noise(mat('gr','#6f8a4e',.95),'#55713a','#86a35e',9,8,0,(1,1,1),.8); jord=noise(mat('jo','#6a4b35',.95),'#51382a','#7b5940',6); wd=noise(mat('wd','#b17a48',.55),'#97622f','#c89058',2.5,8,.4,(14,14,1)); bk=mat('bk','#22252a',.6); vit=mat('vit','#f3f0ea',.7); gl=mat('gl','#a8c4cc',.05,.0,Transmission_Weight=.85,IOR=1.1); lmp=emit('lmp','#ffc070',0); lb=lmp.node_tree.nodes['Principled BSDF']; dck=noise(mat('dck','#a98058',.6),'#8c6640','#b98e62',2,6,.3,(1,16,1)); pine=mat('pine','#2f5a3c',.85); vat=mat('vat','#3fa3b5',.05,Coat_Weight=1)

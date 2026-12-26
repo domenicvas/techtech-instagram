@@ -9,3 +9,6 @@ Rubriken i filmen säger alltid rakt ut vad man ser, och "Exempelsajt av Tech & 
 - Inga karuseller, textbilder, skämtbilder, färgglada grafikreels eller filmer med mörkt rum och platt grafik (tech-ror, tech-tak, tech-korv och v2026-53-*). De är pausade och ska inte slås på igen.
 - Rörmokare, takläggare och restaurang får gärna göras om i den här stilen.
 - Från 26 december 2026 görs en ny film varje dag, en per dag i flödet kl. 16. Filmen till 31 december ska ha nyårstema.
+
+## Gjorda filmer
+- hus (byggföretag), klocka (e-handel), bulle (bageri), blomma (blomsterbutik), hjul (däckverkstad med bokning, verkstadsmiljö i grått och orange, typsnitt Barlow Condensed `f/bc.woff2`, OFL).

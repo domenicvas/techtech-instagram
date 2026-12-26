@@ -918,5 +918,16 @@
     "approved": true,
     "posted_at": null,
     "media_id": null
+  },
+  {
+    "id": "sajt-hjul",
+    "date": "2026-12-28",
+    "slot": "16:00",
+    "image": "posts/images/sajt-hjul.jpg",
+    "video": "posts/videos/sajt-hjul.mp4",
+    "caption": "På den här hemsidan monteras vinterhjulet medan du scrollar. 🛞\n\nSå kan en hemsida med bokning se ut för en däckverkstad: kunden väljer en ledig tid direkt på sajten. Vi på Tech & Tech finns i Göteborg och jobbar med företag i hela Sverige, bland annat i Luleå, Karlstad och Norrköping.\n\nVill du ha en sådan hemsida? Begär offert på techtech.se (länk i bio).\n\nDet här är en exempelsajt. Däckverkstaden är påhittad.\n\n#hemsida #webbdesign #göteborg #karlstad #däckverkstad",
+    "approved": true,
+    "posted_at": null,
+    "media_id": null
   }
 ]

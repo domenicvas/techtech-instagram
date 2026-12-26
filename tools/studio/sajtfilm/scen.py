@@ -36,6 +36,27 @@ elif name=='blomma':  # ljusblå vägg, vitt bord, korallfärgade pioner
         f=B.build(o,(x,y,z),.52,('#b3202f','#ff6a4d','#ffb394') if c is None else (('#a81f4c','#f2639a','#ffd0df') if c==1 else ('#e0a03a','#ffd98a','#fff3d6')),stem=2.4,seed=i+3); f.rotation_euler=(a+.35,b,i)
     f=B.build(1,(.86,-1.98,.55),.40,('#b3202f','#ff6a4d','#ffb394'),stem=3.6,leaf=.8,seed=9); f.rotation_euler=(math.radians(69),0,math.radians(74))
     cam((-.2,-7.3,3.35),(.08,.35,.98),52,3.0,(0,.9,1.1))
+elif name=='hjul':  # däckverkstad: grå betongblocksvägg, mörk stålbänk, orange verktygslåda, kallt lysrörsljus
+    world((.70,.78,.9),.35); d=noise(mat('d','#2b2e33',.42,.55),'#24272b','#383c42',1.4,10,.3,(1,40,1),.08); box((16,11.6,.3),(0,-.7,-.15),d,.04)
+    box((16,.12,.12),(0,-6.45,-.05),mat('kant','#9aa0a7',.3,1),.03)
+    w=noise(mat('w','#b8bdc3',.9),'#aeb3b9','#c3c8cd',3.0,8,.5,(1,1,1),.25); mo=mat('mo','#a3a8ae',.95); box((16,.1,10),(0,5.2,4),mo)
+    for r_ in range(14):
+        for c_ in range(-8,9): box((1.575,.2,.685),(c_*1.6+(.8 if r_%2 else 0),5.08,.36+r_*.7),w,.025,2)
+    r=laptop('#c9cbcf','#101113',glow='#f2f5f8',gs=1.0); r[0].rotation_euler=(0,0,math.radians(-4)); area((-4.5,-2.5,6),(0,0,0),4,520,(.88,.94,1)); area((0,.5,7.5),(0,0,0),6,330,(.92,.96,1),.6); area((5,-3,3),(0,0,1),3,110,(1,.82,.62)); area((3.6,1.2,2.6),(1.98,3.15,1.2),1.2,120,(.9,.95,1))
+    import hjul_ as HJ; M=HJ.mats()
+    for k in range(4): R,_=HJ.build(None,M,40,True); R.location=(1.98,3.15,.30+k*.56); R.scale=(.84,)*3; R.rotation_euler=(0,0,k*.7)
+    tb=mat('tb','#ff5a12',.35,Coat_Weight=.6,Coat_Roughness=.2); dk=mat('dk','#1d1f22',.5,.6)
+    box((1.5,.85,1.0),(-2.1,2.85,.5),tb,.04,4,rot=(0,0,.12))
+    for k in range(3):
+        e=box((1.36,.02,.006),(0,0,0),dk,0,1); e.location=Vector((-2.1,2.85,.5))+Matrix.Rotation(.12,3,'Z')@Vector((0,-.43,-.25+k*.3)); e.rotation_euler=(0,0,.12)
+        h=box((.5,.05,.045),(0,0,0),mat('ha%d'%k,'#c9ccd1',.2,1),.015,2); h.location=Vector((-2.1,2.85,.5))+Matrix.Rotation(.12,3,'Z')@Vector((0,-.46,-.12+k*.3)); h.rotation_euler=(0,0,.12)
+    st=mat('wst','#c9ccd1',.2,1); gr_=mat('wgr','#141517',.7)
+    e=HJ.empty('wr'); e.location=(.55,-1.85,.05); e.rotation_euler=(0,0,math.radians(-22))
+    cyl(.045,2.1,(0,0,0),st,.01,24,e,rot=(0,math.pi/2,0)); cyl(.06,.75,(-1.2,0,0),gr_,.02,24,e,rot=(0,math.pi/2,0)); cyl(.1,.12,(1.1,0,.01),st,.02,32,e); box((.1,.1,.14),(1.1,0,-.0),st,.01,2,e)
+    random.seed(4); ch=mat('chr2','#e4e6ea',.1,1)
+    for k in range(5):
+        x,y=-1.15+random.uniform(-.35,.35),-1.85+random.uniform(-.25,.25); cyl(.07,.11,(x,y,.055),ch,.01,6,rot=(0,0,random.uniform(0,1))); cyl(.078,.022,(x,y,.011),ch,.005,32)
+    cam((-.2,-7.3,3.35),(.06,.35,.98),52,3.0,(0,.9,1.1))
 else:  # bageri: varmt trä, mjöl, fönsterljus från höger
     world((1,.86,.75),.4); d=noise(mat('d','#c08e5c',.5),'#a8713f','#d3a26e',1.6,12,1.0,(1.1,8,1),.2); box((16,11.6,.3),(0,-.7,-.15),d,.05)
     w=noise(mat('w','#e3a68f',.9),'#d58f76','#e2a48c',1.0,6,.4,(1,1,1),.12); box((16,.2,10),(0,5.1,4),w)
