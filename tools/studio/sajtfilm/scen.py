@@ -57,6 +57,37 @@ elif name=='hjul':  # däckverkstad: grå betongblocksvägg, mörk stålbänk, o
     for k in range(5):
         x,y=-1.15+random.uniform(-.35,.35),-1.85+random.uniform(-.25,.25); cyl(.07,.11,(x,y,.055),ch,.01,6,rot=(0,0,random.uniform(0,1))); cyl(.078,.022,(x,y,.011),ch,.005,32)
     cam((-.2,-7.3,3.35),(.06,.35,.98),52,3.0,(0,.9,1.1))
+elif name=='pizza':  # pizzeria på kvällen: mörkgrönt kakel, vit marmor, varmt lampljus och glöd från vedugnen
+    world((.16,.13,.11),1.0); import pizza_ as PZ
+    d=mat('d','#eceae5',.18,Coat_Weight=.5,Coat_Roughness=.08); t=d.node_tree; N_=t.nodes; co=N_.new('ShaderNodeTexCoord'); mp=N_.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value=(.55,1.3,1); nz=N_.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value=1.6; nz.inputs['Detail'].default_value=12; nz.inputs['Distortion'].default_value=2.4; rp=N_.new('ShaderNodeValToRGB'); E=rp.color_ramp.elements
+    E[0].position=.47; E[0].color=(*hx('#f1efea'),1); E[1].position=.53; E[1].color=(*hx('#f1efea'),1); q=E.new(.5); q.color=(*hx('#8d8f94'),1); q2=E.new(.49); q2.color=(*hx('#d6d5d2'),1)
+    t.links.new(co.outputs['Object'],mp.inputs[0]); t.links.new(mp.outputs[0],nz.inputs['Vector']); t.links.new(nz.outputs[0],rp.inputs[0]); t.links.new(rp.outputs[0],N_['Principled BSDF'].inputs['Base Color'])
+    box((16,11.6,.3),(0,-.7,-.15),d,.05)
+    box((16,.1,10),(0,5.2,4),mat('fog','#c9c4b8',.9)); tl=noise(mat('tl','#1d4a37',.12,Coat_Weight=1,Coat_Roughness=.05),'#173f2e','#24573f',2.2,4,.2,(1,1,1),.04)
+    for r_ in range(23):
+        for c_ in range(-11,12): box((.78,.14,.38),(c_*.8+(.4 if r_%2 else 0),5.1,.2+r_*.4),tl,.035,3)
+    r=laptop('#c4c4c8',glow='#fbf1e2',gs=.95); r[0].rotation_euler=(0,0,math.radians(5))
+    area((-4.2,-1.5,5.5),(0,0,.4),1.6,520,(1,.74,.46)); area((4.5,-3.5,4.5),(0,0,.6),3.5,230,(.78,.85,1)); area((0,-6,5),(0,0,0),4,170,(1,.88,.74)); area((6.5,1.5,1.2),(0,1,.6),2.5,260,(1,.45,.16))
+    # basilika i kruka
+    tc=noise(mat('tc','#b5593a',.8),'#a64e31','#c2673f',6,6,.3,(1,1,1),.2); cyl(.42,.9,(2.05,3.2,.45),tc,.05,64,r2=.32); cyl(.46,.16,(2.05,3.2,.86),tc,.03,64); cyl(.4,.02,(2.05,3.2,.93),mat('jo','#2b1a10',.95))
+    lm=mat('bas2','#2c7426',.45,Subsurface_Weight=.25,Subsurface_Scale=.05); st=mat('ste','#3f6f2a',.6); random.seed(6)
+    for i in range(34):
+        a=random.uniform(0,6.28); h=random.uniform(.25,1.0); rr=random.uniform(.05,.3); base=Vector((2.05+rr*math.cos(a),3.2+rr*math.sin(a),.93+h))
+        c=cyl(.012,h,base-Vector((0,0,h/2)),st,0,8); PZ.leaf(None,lm,base,a+random.uniform(-.5,.5),random.uniform(.3,.42),random.uniform(-.5,.3))
+    # olivolja
+    gl=mat('gls','#ffffff',.02,Transmission_Weight=1,IOR=1.45); oi=mat('oil','#b38a12',.02,Transmission_Weight=.9,IOR=1.47)
+    B=Vector((-2.0,1.7,0)); cyl(.3,1.3,B+Vector((0,0,.65)),gl,.04,64); cyl(.27,1.0,B+Vector((0,0,.53)),oi,.02,64); cyl(.3,.3,B+Vector((0,0,1.45)),gl,.02,64,r2=.09); cyl(.09,.4,B+Vector((0,0,1.75)),gl,.01,48); cyl(.1,.12,B+Vector((0,0,1.98)),mat('kap','#c9ccd1',.25,1),.01,48)
+    # träspade och tomater
+    wd=noise(mat('wdp','#c79a63',.55),'#b5844f','#d8ad75',3,8,.5,(1,14,1),.05); e=bpy.data.objects.new('sp',None); bpy.context.collection.objects.link(e); e.location=(1.75,-1.55,.03); e.rotation_euler=(0,0,math.radians(-28))
+    b=cyl(.85,.04,(0,0,0),wd,.015,96,e); b.scale=(1,.92,1); box((.3,1.6,.06),(0,-1.45,.01),wd,.02,3,e)
+    tm=mat('tom','#c3241a',.25,Coat_Weight=.6,Coat_Roughness=.15); gs_=mat('gst','#3d6b26',.6)
+    for x,y,s_ in ((-1.35,-1.75,.27),(-.85,-2.05,.24),(-1.6,-2.25,.25)):
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=48,ring_count=24,radius=s_,location=(x,y,s_*.86)); o_=bpy.context.object; fin(o_,tm,0,0,True); o_.scale=(1,1,.86)
+        for k in range(5): a=k*1.256; box((.13,.03,.01),(x+.06*math.cos(a),y+.06*math.sin(a),s_*1.72),gs_,.005,2,rot=(0,-.3,a))
+        cyl(.015,.08,(x,y,s_*1.75),gs_,0,8)
+    fl=mat('fl','#fbf7f0',.9); random.seed(3)
+    for i in range(150): q=random.uniform(.004,.013); box((q,q,q),(1.6+random.gauss(0,.6),-1.6+random.gauss(0,.35),.06+q/2 if math.dist((1.6+0,-1.6),(1.6,-1.6))<0 else q/2),fl)
+    cam((-.2,-7.3,3.35),(.06,.35,.98),52,3.0,(0,.9,1.1))
 else:  # bageri: varmt trä, mjöl, fönsterljus från höger
     world((1,.86,.75),.4); d=noise(mat('d','#c08e5c',.5),'#a8713f','#d3a26e',1.6,12,1.0,(1.1,8,1),.2); box((16,11.6,.3),(0,-.7,-.15),d,.05)
     w=noise(mat('w','#e3a68f',.9),'#d58f76','#e2a48c',1.0,6,.4,(1,1,1),.12); box((16,.2,10),(0,5.1,4),w)

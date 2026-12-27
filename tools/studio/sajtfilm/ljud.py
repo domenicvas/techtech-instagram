@@ -1,7 +1,7 @@
 import sys,subprocess,numpy as np
 sys.path.insert(0,'/home/claude/techtech-instagram/tools/studio'); import musik as m
 m.D=13.0;m.N=int(m.SR*13);from musik import *
-N=m.N;n=sys.argv[1];rng=np.random.default_rng({'hus':1,'klocka':2,'bulle':3,'blomma':4,'hjul':5}[n]);dr,mu,wet,sub,fx=[m.Bus() for _ in range(5)]
+N=m.N;n=sys.argv[1];rng=np.random.default_rng({'hus':1,'klocka':2,'bulle':3,'blomma':4,'hjul':5,'pizza':6}[n]);dr,mu,wet,sub,fx=[m.Bus() for _ in range(5)]
 def pluck(k,l=1.2,b=2600):  # mjuk sträng (Karplus-Strong)
     p=int(SR/hz(k));buf=f(rng.uniform(-1,1,p*4),'low',b)[-p:];L=int(l*SR);y=np.zeros(L+p);y[:p]=buf
     for i in range(p,L+p,p-1):
@@ -12,7 +12,7 @@ def tick(a=3800):t=T(.03);return f(rng.standard_normal(len(t)),'band',[a*.6,a*1.
 def bell(k,l=1.6):t=T(l);w=2*np.pi*hz(k)*t;return (np.sin(w)+.45*np.sin(2.76*w)*np.exp(-t*7)+.2*np.sin(5.4*w)*np.exp(-t*13))*np.exp(-t*3.2)*adsr(len(t),.001,.1)
 def pad(ns,q,l,g,c0=600,c1=1800):x=sum(saws(k,l,5,.09) for k in ns);x=sweep(x,c0,c1)*adsr(len(x),.35,.5)[:,None];mu.add(x,q,g);wet.add(x,q,g*.8)
 def bas(k,q,l,g=.36):x=T(l);y=np.tanh(1.5*np.sin(2*np.pi*hz(k)*x)+.25*np.sin(4*np.pi*hz(k)*x))*adsr(len(x),.008,.08);sub.add(y,q,g)
-sc={'hus':[1.5,3.9,6.5],'klocka':[1.5,4.3,7.2],'blomma':[1.5,4.0,6.8],'bulle':[1.6,4.1,6.9],'hjul':[1.5,4.0,6.8]}[n];END=10.4
+sc={'hus':[1.5,3.9,6.5],'klocka':[1.5,4.3,7.2],'blomma':[1.5,4.0,6.8],'bulle':[1.6,4.1,6.9],'hjul':[1.5,4.0,6.8],'pizza':[1.5,4.0,6.8]}[n];END=10.4
 for a in sc:fx.add(whoosh(.9),a+.05,.10)
 if n=='hus':   # luftig gitarr, 100 bpm, träknackar när delarna landar
     b=.3;ch=[(38,[62,66,69,73]),(35,[59,62,66,69]),(43,[59,62,67,71]),(45,[61,64,69,71])]
@@ -69,6 +69,32 @@ elif n=='hjul':  # drivande elektrofunk i e-moll, 112 bpm, metallklang och mutte
     for g in range(22):tt=3.5+rng.uniform(0,1.2);y=tick(7000);fx.add(y,tt,.25,rng.uniform(-.7,.7))
     for k in range(5):tt=5.28+.17*k;fx.add(drill(.4),tt,.22,-.4+.2*k);fx.add(clank(900),tt+.4,.10)
     y=riser(1.4);fx.add(y,5.2,.05);root=[40,52,59,62,66,71,74]
+elif n=='pizza':  # tarantella i a-moll, 6/8: mandolin med tremolo, dragspel, kontrabas och tamburin; plopp när osten landar, sprak i vedugnen
+    b=.16;ch=[(45,[57,60,64]),(40,[56,59,64]),(45,[57,60,64]),(38,[57,62,65]),(40,[56,59,62]),(45,[57,60,64]),(38,[57,62,65]),(40,[56,59,64])]
+    def acc(ns,l,g,q):
+        x=sum(saws(k,l,3,.11) for k in ns);x=f(x,'low',2400)*adsr(len(x),.012,.05)[:,None];mu.add(x,q,g);wet.add(x,q,g*.5)
+    def tamb():t=T(.16);e=sum(np.where(t>=o,np.exp(-np.maximum(0,t-o)*k),0) for o,k in((0,60),(.012,70),(.025,50)));return f(rng.standard_normal(len(t)),'high',6000)*e*.7
+    def plop(a=180):t=T(.18);fr=a+260*np.exp(-t*40);return np.sin(2*np.pi*np.cumsum(fr)/SR)*np.exp(-t*24)+f(rng.standard_normal(len(t)),'low',900)*np.exp(-t*80)*.3
+    def mand(k,q,l,g=.15,pan=.3,trem=False):
+        if trem:
+            for j in range(int(l/.055)):y=pluck(k,.18,4200);mu.add(y,q+j*.055,g*(.75+.25*(j%2))*(1-.4*j*.055/l),pan);wet.add(y,q+j*.055,g*.35)
+        else:y=pluck(k,.5,4200);mu.add(y,q,g,pan);wet.add(y,q,g*.4)
+    mel=[[2,1,0,1,2,4],[3,2,1,2,3,4],[4,2,0,2,4,5],[3,1,0,1,3,3],[2,1,0,1,2,4],[4,3,2,1,0,1],[2,3,4,5,4,3],[1,2,3,2,1,0]]
+    acc(ch[0][1],1.4,.09,.05);mand(ch[0][1][2]+12,.1,1.3,.2,.2,True)
+    for i in range(int(END/b)):
+        q=i*b;bar=i//6;r,c=ch[bar%8];s=i%6;sc_=[c[0],c[1],c[2],c[0]+12,c[1]+12,c[2]+12]
+        if q<1.45:continue
+        if s in(0,3):bas(r if s==0 else r+7,q,b*1.3,.2)
+        if s in(1,2,4,5):acc(c,b*.8,.075,q)
+        mand(sc_[mel[bar%8][s]]+12,q,b,.26,.35*(-1)**s)
+        if s in(0,3):dr.add(kick(.28,90,50),q,.30)
+        if q>=3.95:y=tamb();dr.add(y,q,.20 if s in(0,3) else .11,-.35);(s in(1,4)) and wet.add(y,q,.06)
+    rk=__import__('random').Random(7)
+    for k in range(11):tt=(.28+.011*k+rk.uniform(0,.01)+.035)*9.4;y=plop(rng.uniform(150,230));fx.add(y,tt,.28,rng.uniform(-.5,.5));wet.add(y,tt,.06)
+    for k in range(6):tt=(.70+.02*k+.04)*9.4;y=plop(420);fx.add(y,tt,.10,rng.uniform(-.5,.5))
+    for g in range(70):tt=4.3+rng.uniform(0,2.1);y=tick(rng.uniform(2500,6000));fx.add(y,tt,rng.uniform(.06,.18),rng.uniform(-.7,.7))
+    t_=T(2.2);y=f(rng.standard_normal(len(t_)),'low',700)*np.sin(np.pi*np.linspace(0,1,len(t_)))**2*.35;fx.add(y,4.25,.25)
+    root=[45,57,64,69,72,76]
 else:  # varm jazzig swing, 92 bpm, ugnspling
     b=60/92/2;ch=[(41,[57,60,64,67]),(40,[55,59,62,66]),(38,[57,60,65,69]),(43,[53,57,59,64])]
     for i in range(32):
@@ -85,8 +111,10 @@ else:  # varm jazzig swing, 92 bpm, ugnspling
     for g in range(34):y=tick(7500);fx.add(y,5.4+rng.uniform(0,2.4),.22,rng.uniform(-.7,.7))
     root=[41,53,57,60,64,67,72]
 for i,k in enumerate(root):  # slutackord
-    y=(pluck(k,2.4) if n in('hus','blomma') else epiano(k,2.5));mu.add(y,END+.02*i,.22);wet.add(y,END,.16)
-bas(root[0],END,1.8,.4);dr.add(boom(2),END,.22)
+    y=(pluck(k,2.4) if n in('hus','blomma') else epiano(k,2.5)) if n!='pizza' else None
+    if n=='pizza':mand(k,END+.03*i,1.6,.07,.4*(-1)**i,True);acc([k],2.2,.05,END);continue
+    mu.add(y,END+.02*i,.22);wet.add(y,END,.16)
+bas(root[0],END,1.8,.4 if n!="pizza" else .22);dr.add(boom(2),END,.22)
 t=np.arange(N)/SR;g=np.where((t>END-.12)&(t<END),.25,1)[:,None]
 R=rev(f(wet.x,"high",220),1.8);y=(dr.x+mu.x+sub.x)*g+fx.x+R*.9;y=f(y,"high",32);y/=np.percentile(np.abs(y),99.7);y=np.tanh(y*.85);k=int(.5*SR);y[-k:]*=np.linspace(1,0,k)[:,None];y*=.89/np.abs(y).max()
 subprocess.run(["ffmpeg","-v","error","-y","-f","s16le","-ar",str(SR),"-ac","2","-i","-","-af","loudnorm=I=-14:TP=-1.2:LRA=9","-ar","44100",f"{n}.wav"],input=(y*32767).astype("<i2").tobytes(),check=True)

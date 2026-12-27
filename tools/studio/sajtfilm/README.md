@@ -11,4 +11,4 @@ Rubriken i filmen säger alltid rakt ut vad man ser, och "Exempelsajt av Tech & 
 - Från 26 december 2026 görs en ny film varje dag, en per dag i flödet kl. 16. Filmen till 31 december ska ha nyårstema.
 
 ## Gjorda filmer
-- hus (byggföretag), klocka (e-handel), bulle (bageri), blomma (blomsterbutik), hjul (däckverkstad med bokning, verkstadsmiljö i grått och orange, typsnitt Barlow Condensed `f/bc.woff2`, OFL).
+- hus (byggföretag), klocka (e-handel), bulle (bageri), blomma (blomsterbutik), hjul (däckverkstad med bokning, verkstadsmiljö i grått och orange, typsnitt Barlow Condensed `f/bc.woff2`, OFL), pizza (pizzeria med bordsbokning, mörkgrönt kakel och vit marmor, typsnitt Abril Fatface `f/af.woff2`, OFL, tarantella i 6/8).

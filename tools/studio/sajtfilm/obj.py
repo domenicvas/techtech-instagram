@@ -115,6 +115,15 @@ elif name=='blomma':
     for i in frames:
         u=i/(N-1); s=setup(); world((.95,.96,1),.6); area((-4,-4,6),(0,0,.3),3,430,(1,.97,.93)); area((5,-1,3),(0,0,.3),2,230,(1,.85,.75)); area((0,5,4),(0,0,.4),3,300,(1,.9,.95)); op=io(seg(u,.10,.80))
         R=B.build(op,(0,0,.25-.05*op),1.32,stem=5.2,seed=2); R.rotation_euler=(Matrix.Rotation(math.radians(24+18*op),3,'X')@Matrix.Rotation(math.radians(-25+70*u),3,'Z')).to_euler(); cam((0,-11,1.0),(0,0,.0),80); out(s,i)
+elif name=='pizza':  # margherita: degboll -> botten -> sås -> ost -> vedugn -> basilika
+    import pizza_ as PZ; rk=random.Random(7); T0=[.28+.011*k+rk.uniform(0,.01) for k in range(11)]
+    for i in frames:
+        u=i/(N-1); s=setup(); world((1,.93,.85),.45); bk=io(seg(u,.46,.68)); gl=math.sin(math.pi*min(1,max(0,seg(u,.44,.72))))
+        area((-4,-4,6),(0,0,.3),3,470,(1,.95,.88)); area((5,-1,3),(0,0,.3),2,200+520*gl,(1,.62,.32)); area((0,5,4),(0,0,.4),3,280,(1,.9,.8)); area((-1,-9,3.5),(0,0,0),4,140)
+        p=dict(flat=io(seg(u,.07,.22)),sauce=io(seg(u,.21,.31)),cheese=[seg(u,t,t+.05) for t in T0],bake=bk,basil=[seg(u,.70+.02*k,.75+.02*k) for k in range(6)])
+        R=PZ.build(p); sc=1.55+.22*io(seg(u,.07,.22)); R.scale=(sc,)*3; R.location=(0,0,-.25)
+        R.rotation_euler=(Matrix.Rotation(math.radians(4*math.sin(u*5)),3,'X')@Matrix.Rotation(math.radians(-20+80*u),3,'Z')).to_euler()
+        cam((0,-7.4,6.6),(0,0,.05),80); out(s,i)
 else:
     import bulle_
     for i in frames:

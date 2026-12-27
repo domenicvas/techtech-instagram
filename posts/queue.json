@@ -929,5 +929,16 @@
     "approved": true,
     "posted_at": null,
     "media_id": null
+  },
+  {
+    "id": "sajt-pizza",
+    "date": "2026-12-29",
+    "slot": "16:00",
+    "image": "posts/images/sajt-pizza.jpg",
+    "video": "posts/videos/sajt-pizza.mp4",
+    "caption": "På den här hemsidan bakas pizzan medan du scrollar. 🍕\n\nSå kan en hemsida för en restaurang se ut: gästen ser maten och bokar bord direkt på sajten. Vi på Tech & Tech finns i Göteborg och jobbar med företag i hela Sverige, bland annat i Helsingborg, Gävle och Sundsvall.\n\nVill du ha en sådan hemsida? Begär offert på techtech.se (länk i bio).\n\nDet här är en exempelsajt. Pizzerian är påhittad.\n\n#hemsida #webbdesign #göteborg #helsingborg #restaurang",
+    "approved": true,
+    "posted_at": null,
+    "media_id": null
   }
 ]

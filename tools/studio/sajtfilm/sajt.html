@@ -1,5 +1,5 @@
 <!doctype html><meta charset="utf-8"><style>
-@font-face{font-family:FR;src:url(f/fr.woff2);font-weight:100 900}@font-face{font-family:IS;src:url(f/is.woff2)}@font-face{font-family:SA;src:url(f/sa.woff2);font-weight:400 700}@font-face{font-family:GL;src:url(f/gl.woff2)}@font-face{font-family:BC;src:url(f/bc.woff2);font-weight:700}@font-face{font-family:BG;src:url(f/bg.woff2);font-weight:200 800}
+@font-face{font-family:FR;src:url(f/fr.woff2);font-weight:100 900}@font-face{font-family:IS;src:url(f/is.woff2)}@font-face{font-family:SA;src:url(f/sa.woff2);font-weight:400 700}@font-face{font-family:GL;src:url(f/gl.woff2)}@font-face{font-family:BC;src:url(f/bc.woff2);font-weight:700}@font-face{font-family:AF;src:url(f/af.woff2)}@font-face{font-family:BG;src:url(f/bg.woff2);font-weight:200 800}
 *{box-sizing:border-box}body{margin:0;width:1600px;height:1000px;overflow:hidden;font-family:SA;position:relative}
 #pg{position:absolute;left:0;top:0;width:1600px}.se{height:1000px;position:relative;overflow:hidden}
 .tx{position:absolute;left:96px;top:50%;transform:translateY(-46%);width:690px}.k{font-size:27px;font-weight:600;letter-spacing:.5px;opacity:.72;margin-bottom:26px}
@@ -29,17 +29,22 @@ hjul:{f:'BC',n:'Rullvik Däck',m:['Däckbyte','Däckhotell','Boka tid'],w:900,x:
 ['#B7C8D6','#15181C','Vinterdäck','Fälg, däck och dubbar.','Vi monterar hela hjulet åt dig.',''],
 ['#1C2127','#F1F3F5','Verkstaden','Muttrarna dras åt för hand.','Vi kontrollerar varje hjul innan du kör.',''],
 ['#FF5A12','#15181C','Boka','Lediga tider<br>i dag.','Välj den tid som passar dig.','Boka tid','<div class="sl"><i>08:30</i><i>10:00</i><i>13:15</i><i>15:45</i></div>']]},
+pizza:{f:'AF',n:'Glödsten',m:['Meny','Om oss','Boka bord'],w:900,x:700,y:40,h:100,sh:[0,0,0,0,'#0000'],s:[
+['#F5ECDD','#1E3A2B','Pizzeria','Pizza från vår vedugn.','Vi bakar varje pizza när du har beställt.','Boka bord'],
+['#DDE8D5','#1E3A2B','Degen','Degen trycks ut för hand.','Sedan tomatsås och mozzarella.',''],
+['#1E3A2B','#F5ECDD','Vedugnen','Osten smälter i vedugnen.','Sist lägger vi på färsk basilika.',''],
+['#C4301F','#FFF4E6','Boka bord','Boka bord<br>i kväll.','Välj tid och hur många ni är.','Boka bord','<div class="sl"><i>17:30</i><i>18:45</i><i>19:30</i><i>20:15</i></div>']]},
 bulle:{f:'BG',n:'Degliga',m:['Bröd','Tårtor','Beställ'],w:900,x:680,y:70,h:108,sh:[830,800,600,70,'#5a240a44'],s:[
 ['#FFF1DC','#4A1E0A','Bageri','Nybakade bullar varje morgon.','Hämta i butiken från klockan sju.','Beställ bullar'],
 ['#F7C9B6','#4A1E0A','Degen','Degen får jäsa hela natten.','Då blir bullen mjuk och luftig.',''],
 ['#FFC65C','#4A1E0A','Ugnen','Bullen gräddas tills den är gyllene.','Sist strör vi på pärlsocker.',''],
 ['#7A2E12','#FFF1DC','Fika','Beställ till fikat.','Hämta i dag eller få det levererat.','Beställ nu']]}};
 const n=location.hash.slice(1),d=D[n],$=i=>document.getElementById(i);
-$('pg').innerHTML=d.s.map(([bg,c,k,h,s,b,x],i)=>`<div class="se" style="background:${bg};color:${c}"><div class="tx"><div class="k">${k}</div><h1 style="font-family:${d.f};font-size:${d.h}px;${d.f=='BG'?'font-weight:800;letter-spacing:-.04em':d.f=='BC'?'font-weight:700;letter-spacing:-.01em;line-height:.92':''}">${h}</h1><div class="s">${s}</div>${x||''}${b?`<span class="b" style="background:${c};color:${bg}">${b}</span>`:''}</div></div>`).join('');
+$('pg').innerHTML=d.s.map(([bg,c,k,h,s,b,x],i)=>`<div class="se" style="background:${bg};color:${c}"><div class="tx"><div class="k">${k}</div><h1 style="font-family:${d.f};font-size:${d.h}px;${d.f=='BG'?'font-weight:800;letter-spacing:-.04em':d.f=='BC'?'font-weight:700;letter-spacing:-.01em;line-height:.92':d.f=='AF'?'letter-spacing:0;line-height:1.02':''}">${h}</h1><div class="s">${s}</div>${x||''}${b?`<span class="b" style="background:${c};color:${bg}">${b}</span>`:''}</div></div>`).join('');
 $('nav').innerHTML=`<b style="font-family:${d.f};${d.f=='BG'||d.f=='BC'?'font-weight:800':''}">${d.n}</b><span>${d.m.map(x=>`<i style="font-style:normal">${x}</i>`).join('')}</span>`;
 const im=[...Array(200)].map((_,i)=>{const m=new Image();m.src=`o/${n}/${String(i).padStart(3,'0')}.png`;return m});window.ready=Promise.all([...im.map(m=>m.decode().catch(()=>0)),document.fonts.ready]);
 const q=x=>Math.max(0,Math.min(1,x)),io=x=>{x=q(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
-const st={hus:[1.5,3.9,6.5],klocka:[1.5,4.3,7.2],blomma:[1.5,4.0,6.8],bulle:[1.6,4.1,6.9],hjul:[1.5,4.0,6.8]}[n],TL={hus:9.2,klocka:9.2,blomma:9.4,bulle:9.8,hjul:9.4}[n];
+const st={hus:[1.5,3.9,6.5],klocka:[1.5,4.3,7.2],blomma:[1.5,4.0,6.8],bulle:[1.6,4.1,6.9],hjul:[1.5,4.0,6.8],pizza:[1.5,4.0,6.8]}[n],TL={hus:9.2,klocka:9.2,blomma:9.4,bulle:9.8,hjul:9.4,pizza:9.4}[n];
 window.seek=t=>{let y=0;st.forEach(a=>y+=io((t-a)/1.25)*1000);$('pg').style.transform=`translateY(${-y}px)`;$('bar').style.top=20+y/3000*730+'px';
  $('nav').style.color=d.s[Math.min(3,Math.round((y+440)/1000))][1];
  document.querySelectorAll('.se').forEach((e,i)=>{const o=i*1000-y,z=e.querySelector('.tx');z.style.marginTop=o*.12+'px';z.style.opacity=q(1-(Math.abs(o)-120)/260)});
