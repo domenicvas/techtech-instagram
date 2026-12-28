@@ -124,6 +124,14 @@ elif name=='pizza':  # margherita: degboll -> botten -> sås -> ost -> vedugn ->
         R=PZ.build(p); sc=1.55+.22*io(seg(u,.07,.22)); R.scale=(sc,)*3; R.location=(0,0,-.25)
         R.rotation_euler=(Matrix.Rotation(math.radians(4*math.sin(u*5)),3,'X')@Matrix.Rotation(math.radians(-20+80*u),3,'Z')).to_euler()
         cam((0,-7.4,6.6),(0,0,.05),80); out(s,i)
+elif name=='paket':  # kartong packas: varor -> flikar -> tejp -> etikett
+    import paket_ as PK
+    for i in frames:
+        u=i/(N-1); s=setup(); world((.95,.93,1),.5); area((-4,-4,6),(0,0,.3),3,520,(1,.97,.94)); area((5,-1,3),(0,0,.3),2,260,(.85,.9,1)); area((0,5,4),(0,0,.4),3,300,(1,.88,.95)); area((-1,-9,3.5),(0,0,0),4,140)
+        p=dict(items=[seg(u,.15,.24),seg(u,.23,.32),seg(u,.31,.40)],inner=seg(u,.43,.52),outer=seg(u,.51,.61),tape=io(seg(u,.62,.72)),label=seg(u,.74,.82))
+        G=PK.build(p); R=G['R']; R.location=(0,0,-.62); R.scale=(1.5,)*3
+        R.rotation_euler=(Matrix.Rotation(math.radians(-38+70*io(u)),3,'Z')).to_euler()
+        cam((0,-6.6,6.6),(0,0,.28),70); out(s,i)
 else:
     import bulle_
     for i in frames:

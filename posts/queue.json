@@ -940,5 +940,16 @@
     "approved": true,
     "posted_at": null,
     "media_id": null
+  },
+  {
+    "id": "sajt-paket",
+    "date": "2026-12-30",
+    "slot": "16:00",
+    "image": "posts/images/sajt-paket.jpg",
+    "video": "posts/videos/sajt-paket.mp4",
+    "caption": "På den här hemsidan packas paketet medan du scrollar. 📦\n\nSå kan en hemsida med lagersystem se ut för ett lagerföretag: kunden ser vad som finns i lager och följer sitt paket direkt på sajten. Vi på Tech & Tech finns i Göteborg och jobbar med företag i hela Sverige, bland annat i Halmstad, Växjö och Eskilstuna.\n\nVill du ha en sådan hemsida? Begär offert på techtech.se (länk i bio).\n\nDet här är en exempelsajt. Lagerföretaget är påhittat.\n\n#hemsida #webbdesign #göteborg #halmstad #lager",
+    "approved": true,
+    "posted_at": null,
+    "media_id": null
   }
 ]

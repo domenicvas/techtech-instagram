@@ -88,6 +88,28 @@ elif name=='pizza':  # pizzeria på kvällen: mörkgrönt kakel, vit marmor, var
     fl=mat('fl','#fbf7f0',.9); random.seed(3)
     for i in range(150): q=random.uniform(.004,.013); box((q,q,q),(1.6+random.gauss(0,.6),-1.6+random.gauss(0,.35),.06+q/2 if math.dist((1.6+0,-1.6),(1.6,-1.6))<0 else q/2),fl)
     cam((-.2,-7.3,3.35),(.06,.35,.98),52,3.0,(0,.9,1.1))
+elif name=='paket':  # packstation på ett lager: plommonfärgad vägg, björkplywood, kartonger, kallt fönsterljus med spröjsskuggor
+    world((.78,.82,.95),.3); import paket_ as PK; M=PK.mats()
+    d=noise(mat('d','#e3cba0',.5,Coat_Weight=.15,Coat_Roughness=.3),'#d7bb8b','#ecd8b2',1.3,10,.6,(1,14,1),.05); box((16,11.6,.3),(0,-.7,-.15),d,.05)
+    for k in range(5): box((16,.01,.05),(0,-6.505,-.27+k*.06+.03),mat('ply%d'%k,'#d9bd8c' if k%2 else '#a98352',.6),0,1)
+    w=noise(mat('w','#4a2448',.88),'#43203f','#522a50',1.2,6,.4,(1,1,1),.1); box((16,.2,10),(0,5.1,4),w)
+    box((16,.14,.5),(0,4.95,.25),mat('sock','#3a1a37',.6),.02)
+    r=laptop('#bfc0c4','#121214',glow='#fbf6ef',gs=.95); r[0].rotation_euler=(0,0,math.radians(-5))
+    sun((.55,.8,-.6),3.6,(1,.95,.88),.02); area((-6,-3,6),(0,0,0),5,360,(.85,.9,1)); area((5,-4,3),(0,0,1),4,90,(1,.9,.82)); area((0,-6,5),(0,0,0),4,90,(1,.95,.9))
+    # fönsterspröjs som bara kastar skugga
+    for k in range(4):
+        o=box((.12,.12,7),(-4.2+k*1.5,-6,6),mat('sp','#111111'),0); o.rotation_euler=(0,0,0); o.visible_camera=False; o.visible_glossy=False
+    for k in range(3): o=box((7,.12,.12),(-2,-6,4.5+k*1.6),mat('sp2','#111111'),0); o.visible_camera=False; o.visible_glossy=False
+    # staplade kartonger till höger
+    for k,(x,y,z,s_,rz) in enumerate(((1.95,2.9,0,.8,.1),(1.9,2.85,.8+.07,.68,-.12),(1.98,2.9,1.55+.12,.55,.05))):
+        G=PK.build(None,M,closed=True); G['R'].location=(x,y,z); G['R'].scale=(s_,)*3; G['R'].rotation_euler=(0,0,rz)
+    # rulle med kraftpapper till vänster
+    kp=noise(mat('kp','#b48550',.8),'#a87a46','#c0925d',2,6,.2,(1,1,8)); cyl(.34,2.6,(-1.95,3.0,1.3),kp,.02,96); cyl(.1,2.64,(-1.95,3.0,1.3),mat('kar','#7a5634',.7),.01,48); cyl(.3,2.2,(-2.6,3.4,1.1),kp,.02,96)
+    # tejprulle och etikettark framför
+    import hjul_ as HJ; HJ.ring(.26,.17,.2,M['tape'],None,.1,128,.01).location=(1.05,-1.95,0); HJ.ring(.17,.14,.205,mat('rk','#d8c9ad',.8),None,.1,96,.004).location=(1.05,-1.95,0)
+    for k in range(4): box((.9,.62,.008),(-1.0+.01*k,-1.95,.004+.009*k),M['lab'],.003,2,rot=(0,0,-.18+.03*k))
+    box((.5,.18,.003),(-1.12,-1.9,.04),M['ink'],0,1,rot=(0,0,-.09)); box((.13,.13,.003),(-.7,-1.9,.04),M['plum'],0,1,rot=(0,0,-.09))
+    cam((-.2,-7.3,3.35),(.06,.35,.98),52,3.0,(0,.9,1.1))
 else:  # bageri: varmt trä, mjöl, fönsterljus från höger
     world((1,.86,.75),.4); d=noise(mat('d','#c08e5c',.5),'#a8713f','#d3a26e',1.6,12,1.0,(1.1,8,1),.2); box((16,11.6,.3),(0,-.7,-.15),d,.05)
     w=noise(mat('w','#e3a68f',.9),'#d58f76','#e2a48c',1.0,6,.4,(1,1,1),.12); box((16,.2,10),(0,5.1,4),w)
