@@ -1,7 +1,7 @@
 import sys,subprocess,numpy as np
 sys.path.insert(0,'/home/claude/techtech-instagram/tools/studio'); import musik as m
 m.D=13.0;m.N=int(m.SR*13);from musik import *
-N=m.N;n=sys.argv[1];rng=np.random.default_rng({'hus':1,'klocka':2,'bulle':3,'blomma':4,'hjul':5,'pizza':6,'paket':7}[n]);dr,mu,wet,sub,fx=[m.Bus() for _ in range(5)]
+N=m.N;n=sys.argv[1];rng=np.random.default_rng({'hus':1,'klocka':2,'bulle':3,'blomma':4,'hjul':5,'pizza':6,'paket':7,'kula':8}[n]);dr,mu,wet,sub,fx=[m.Bus() for _ in range(5)]
 def pluck(k,l=1.2,b=2600):  # mjuk sträng (Karplus-Strong)
     p=int(SR/hz(k));buf=f(rng.uniform(-1,1,p*4),'low',b)[-p:];L=int(l*SR);y=np.zeros(L+p);y[:p]=buf
     for i in range(p,L+p,p-1):
@@ -13,7 +13,7 @@ def bell(k,l=1.6):t=T(l);w=2*np.pi*hz(k)*t;return (np.sin(w)+.45*np.sin(2.76*w)*
 def marimba(k,l=.7):t=T(l);w=2*np.pi*hz(k)*t;return (np.sin(w)*np.exp(-t*7)+.35*np.sin(3.93*w)*np.exp(-t*30)+.12*np.sin(9.2*w)*np.exp(-t*60))*adsr(len(t),.0015,.05)
 def pad(ns,q,l,g,c0=600,c1=1800):x=sum(saws(k,l,5,.09) for k in ns);x=sweep(x,c0,c1)*adsr(len(x),.35,.5)[:,None];mu.add(x,q,g);wet.add(x,q,g*.8)
 def bas(k,q,l,g=.36):x=T(l);y=np.tanh(1.5*np.sin(2*np.pi*hz(k)*x)+.25*np.sin(4*np.pi*hz(k)*x))*adsr(len(x),.008,.08);sub.add(y,q,g)
-sc={'hus':[1.5,3.9,6.5],'klocka':[1.5,4.3,7.2],'blomma':[1.5,4.0,6.8],'bulle':[1.6,4.1,6.9],'hjul':[1.5,4.0,6.8],'pizza':[1.5,4.0,6.8],'paket':[1.5,4.0,6.8]}[n];END=10.4
+sc={'hus':[1.5,3.9,6.5],'klocka':[1.5,4.3,7.2],'blomma':[1.5,4.0,6.8],'bulle':[1.6,4.1,6.9],'hjul':[1.5,4.0,6.8],'pizza':[1.5,4.0,6.8],'paket':[1.5,4.0,6.8],'kula':[1.5,4.0,6.8]}[n];END=10.4
 for a in sc:fx.add(whoosh(.9),a+.05,.10)
 if n=='hus':   # luftig gitarr, 100 bpm, träknackar när delarna landar
     b=.3;ch=[(38,[62,66,69,73]),(35,[59,62,66,69]),(43,[59,62,67,71]),(45,[61,64,69,71])]
@@ -120,6 +120,31 @@ elif n=='paket':  # marimba-house i D-dur, 122 bpm: shaker, kartongdunsar, tejp 
     y=rip(.95);fx.add(y,.62*9.4,.32,-.2);wet.add(y,.62*9.4,.06)
     fx.add(thud(180),.82*9.4,.25);fx.add(beep(),.82*9.4+.14,.16);fx.add(beep(),.82*9.4+.26,.16);wet.add(beep(),.82*9.4+.26,.1)
     root=[38,50,57,62,66,69,73]
+elif n=='kula':  # nyårsdisco i B-dur, 118 bpm: oktavbas, stråkstötar, öppna hihats, glitterklockor när spegelbitarna sätter sig, fyrverkeri på slutet
+    b=60/118/4;ch=[(34,[62,65,69,70]),(31,[62,65,67,70]),(39,[63,67,70,74]),(41,[63,65,69,72])]
+    def stab(ns,q,l,g):
+        x=sum(saws(k,l,5,.12) for k in ns);x=f(x,'band',[350,5200])*adsr(len(x),.006,.07)[:,None];mu.add(x,q,g);wet.add(x,q,g*.6)
+    def ohat():t=T(.3);return f(rng.standard_normal(len(t)),'high',6500,4)*np.exp(-t*14)*.5
+    def crackle(t0,l=1.4,k=90):
+        for _ in range(k):tt=t0+rng.uniform(0,l)**1.4;y=tick(rng.uniform(3000,9000));fx.add(y,tt,rng.uniform(.06,.2),rng.uniform(-.8,.8));wet.add(y,tt,.05)
+    for i in range(int(END/b)):
+        q=i*b;r,c=ch[int(q//(16*b))%4];s=i%16
+        if s==0:pad(c,q,16*b+.1,.1 if q<1.5 else .035,500,1100+q*170)
+        if q>=1.5:
+            if s%2==0:bas(r+(12 if s%4==2 else 0),q,b*1.5,.36)
+            if s%4==0:dr.add(kick(.3,120,48),q,.5)
+        if s%4==2:dr.add(ohat() if q>=4.0 else hat(70),q,.12 if q>=4.0 else .09,.3)
+        if q>=1.5 and s%2==1:dr.add(hat(110),q,.05,-.3)
+        if q>=4.0:
+            if s in(4,12):y=clap();dr.add(y,q,.2);wet.add(y,q,.12)
+            if s in(2,6,10):stab(c,q,b*1.4,.09)
+        if q>=6.8 and s in(0,3,6,8,11,14):y=epiano(c[[0,1,2,3,2,1][[0,3,6,8,11,14].index(s)]]+12,.5);mu.add(y,q,.09,.4*(-1)**s);wet.add(y,q,.08)
+    pent=[70,72,74,77,79,82,84,86,89,91,94]
+    for g in range(46):tt=1.3+5.1*(g/46)+rng.uniform(-.05,.05);y=bell(int(rng.choice(pent)),.8);fx.add(y,tt,.045,rng.uniform(-.7,.7));wet.add(y,tt,.06)
+    y=riser(1.3);fx.add(y,5.4,.05);y=bell(94,1.5);fx.add(y,6.62,.12);fx.add(bell(82,1.5),6.64,.1);wet.add(y,6.62,.12)
+    t_=T(.25);y=np.sin(2*np.pi*np.cumsum(300+900*t_)/SR)*np.exp(-t_*6)*.3;fx.add(f(y,'high',200),END-.32,.12)
+    fx.add(boom(2),END+.02,.18);crackle(END+.12,1.6,110)
+    root=[34,46,53,58,62,65,69]
 else:  # varm jazzig swing, 92 bpm, ugnspling
     b=60/92/2;ch=[(41,[57,60,64,67]),(40,[55,59,62,66]),(38,[57,60,65,69]),(43,[53,57,59,64])]
     for i in range(32):
@@ -141,6 +166,7 @@ for i,k in enumerate(root):  # slutackord
         for j in range(3):y=marimba(k+12,1.0);mu.add(y,END+.025*i+j*.11,.13*(1-.25*j),.4*(-1)**i);wet.add(y,END,.1)
         continue
     if n=='pizza':mand(k,END+.03*i,1.6,.07,.4*(-1)**i,True);acc([k],2.2,.05,END);continue
+    if n=='kula':x=saws(k,2.4,5,.12);x=f(x,'low',3000)*adsr(len(x),.01,1.2)[:,None];mu.add(x,END+.01*i,.07);wet.add(x,END,.08);y=bell(k+24,2.0);fx.add(y,END+.05+.06*i,.05,.4*(-1)**i);wet.add(y,END,.05);continue
     mu.add(y,END+.02*i,.22);wet.add(y,END,.16)
 bas(root[0],END,1.8,.4 if n not in("pizza",) else .22);dr.add(boom(2),END,.22)
 t=np.arange(N)/SR;g=np.where((t>END-.12)&(t<END),.25,1)[:,None]

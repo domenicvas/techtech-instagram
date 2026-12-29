@@ -110,6 +110,54 @@ elif name=='paket':  # packstation på ett lager: plommonfärgad vägg, björkpl
     for k in range(4): box((.9,.62,.008),(-1.0+.01*k,-1.95,.004+.009*k),M['lab'],.003,2,rot=(0,0,-.18+.03*k))
     box((.5,.18,.003),(-1.12,-1.9,.04),M['ink'],0,1,rot=(0,0,-.09)); box((.13,.13,.003),(-.7,-1.9,.04),M['plum'],0,1,rot=(0,0,-.09))
     cam((-.2,-7.3,3.35),(.06,.35,.98),52,3.0,(0,.9,1.1))
+elif name=='kula':  # nyårsfest: midnattsblå vägg med ljusslinga, ljust sidenbord, ballonger, partyhattar, konfetti och serpentiner
+    world((.08,.1,.2),1.0)
+    d=noise(mat('d','#e9e2d6',.32,Coat_Weight=.2,Coat_Roughness=.25,Sheen_Weight=.4),'#ddd5c7','#f3ede3',1.8,8,1.4,(1,1,1),.08); box((16,11.6,.3),(0,-.7,-.15),d,.05)
+    w=noise(mat('w','#18224a',.85),'#141d40','#1d2856',1.1,6,.4,(1,1,1),.1); box((16,.2,10),(0,5.2,4),w)
+    gd=mat('gd','#d6a54a',.25,1)
+    for k in range(-6,7): box((.05,.06,10),(k*1.3,5.08,4),gd,.01)
+    r=laptop('#c2c3c7','#111214',glow='#f6f0e6',gs=.95); r[0].rotation_euler=(0,0,math.radians(4))
+    area((-4.5,-2,5.5),(0,0,.3),2,560,(1,.8,.58)); area((4.5,-3.5,4.5),(0,0,.6),3.5,260,(.7,.78,1)); area((0,-6,5),(0,0,0),4,190,(1,.9,.8)); area((2.5,1,6),(2,3,1),2,160,(1,.75,.85))
+    # ljusslinga på väggen (blir mjuka ljusprickar i oskärpan)
+    lm=emit('lmp','#ffcf86',14)
+    for row,(z0,sag) in enumerate(((3.92,.0),)):
+        for k in range(26):
+            x=-7+k*.56; z=z0+.22*math.sin(x*1.1); bpy.ops.mesh.primitive_uv_sphere_add(segments=12,ring_count=8,radius=.06,location=(x,4.98,z)); fin(bpy.context.object,lm,0,0,True)
+    # ballonger till höger
+    bl=[mat('b1','#d6a54a',.2,1),mat('b2','#1f2d66',.18,Coat_Weight=1,Coat_Roughness=.05),mat('b3','#f1ebe0',.25,Coat_Weight=1,Coat_Roughness=.05)]
+    st=mat('str','#e8e0d0',.5)
+    for k,(x,y,z,rr) in enumerate(((2.15,3.0,1.25,.55),(1.75,3.9,1.95,.5),(2.75,3.8,2.05,.55))):
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=64,ring_count=32,radius=rr,location=(x,y,z)); o=bpy.context.object; o.scale=(1,1,1.16); fin(o,bl[k],0,0,True)
+        cyl(.06,.1,(x,y,z-rr*1.16-.03),bl[k],.01,24,r2=.015)
+        top=Vector((x,y,z-rr*1.16-.08)); bot=Vector((2.1,3.0,0)); v=top-bot; c=cyl(.006,v.length,(top+bot)/2,st,0,6); c.rotation_euler=v.to_track_quat('Z','Y').to_euler()
+    cyl(.16,.12,(2.1,3.0,.06),gd,.02,32)
+    # partyhattar till vänster
+    def hat(loc,rz,ca,cb,h=1.15,rad=.38):
+        e=bpy.data.objects.new('hat',None); bpy.context.collection.objects.link(e); e.location=loc; e.rotation_euler=(0,0,rz); n=7
+        for j in range(n):
+            z0=h*j/n; r0=rad*(1-j/n); r1=rad*(1-(j+1)/n); cyl(r0,h/n,(0,0,z0+h/(2*n)),ca if j%2==0 else cb,0,64,e,r2=r1)
+        bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=3,radius=.12,location=(0,0,h+.05)); p=bpy.context.object; fin(p,gd,0,0,True,e); p.modifiers.new('d','DISPLACE').strength=.03
+        return e
+    nv=mat('nv','#1f2d66',.4,Coat_Weight=.5); iv=mat('iv','#f1ebe0',.5); co=mat('co','#ff6f5e',.45)
+    hat((-.95,-2.0,0),.3,nv,gd,.85,.28); hat((-2.25,2.6,0),-.4,co,iv,1.0,.34)
+    # serpentiner och konfetti framför
+    cols=[gd,mat('si','#dfe3ea',.2,1),co,nv,iv]
+    for k,(x,y,col) in enumerate(((1.2,-1.85,gd),(-.25,-2.25,co),(.55,-2.75,cols[1]))):
+        pts=[];
+        for j in range(140): a=j*.22; pts.append((x+.18*math.cos(a)+j*.006,y+.18*math.sin(a)*.5,.09+.07*math.sin(a)+.0))
+        cu=bpy.data.curves.new('s','CURVE'); cu.dimensions='3D'; sp=cu.splines.new('POLY'); sp.points.add(len(pts)-1)
+        for p_,c_ in zip(sp.points,pts): p_.co=(*c_,1)
+        cu.bevel_depth=.012; cu.bevel_resolution=1; ob=bpy.data.objects.new('s',cu); bpy.context.collection.objects.link(ob); ob.data.materials.append(col); ob.rotation_euler=(0,0,k*1.1); ob.location=(0,0,0)
+    random.seed(12)
+    for i in range(260):
+        x=random.gauss(0,1.5); y=-1.9+random.gauss(0,.55)
+        if abs(x)<1.7 and y>-1.5: continue
+        o=cyl(.045,.004,(x,y,.004),random.choice(cols),0,16); o.rotation_euler=(random.uniform(-.2,.2),random.uniform(-.2,.2),0)
+    for i in range(60):
+        x=random.uniform(-3,3); y=random.uniform(1.6,3.2)
+        if abs(x)<1.7: continue
+        o=cyl(.045,.004,(x,y,.004),random.choice(cols),0,16)
+    cam((-.2,-7.3,3.35),(.06,.35,.98),52,3.0,(0,.9,1.1))
 else:  # bageri: varmt trä, mjöl, fönsterljus från höger
     world((1,.86,.75),.4); d=noise(mat('d','#c08e5c',.5),'#a8713f','#d3a26e',1.6,12,1.0,(1.1,8,1),.2); box((16,11.6,.3),(0,-.7,-.15),d,.05)
     w=noise(mat('w','#e3a68f',.9),'#d58f76','#e2a48c',1.0,6,.4,(1,1,1),.12); box((16,.2,10),(0,5.1,4),w)

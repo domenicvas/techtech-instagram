@@ -1,7 +1,7 @@
 import sys,json,subprocess,numpy as np,cv2
 from playwright.sync_api import sync_playwright
 n=sys.argv[1];still=[float(x) for x in sys.argv[2].split(',')] if len(sys.argv)>2 else None
-TXT={'hus':('En hemsida där huset<br>byggs när du scrollar','#2b241a'),'klocka':('En hemsida där klockan<br>öppnas när du scrollar','#f6ead9'),'blomma':('En hemsida där blomman<br>slår ut när du scrollar','#17324d'),'bulle':('En hemsida där bullen<br>gräddas när du scrollar','#3d1508'),'hjul':('En hemsida där hjulet<br>monteras när du scrollar','#14171b'),'pizza':('En hemsida där pizzan<br>bakas när du scrollar','#f8f0e2'),'paket':('En hemsida där paketet<br>packas när du scrollar','#fbf3ea')}[n]
+TXT={'hus':('En hemsida där huset<br>byggs när du scrollar','#2b241a'),'klocka':('En hemsida där klockan<br>öppnas när du scrollar','#f6ead9'),'blomma':('En hemsida där blomman<br>slår ut när du scrollar','#17324d'),'bulle':('En hemsida där bullen<br>gräddas när du scrollar','#3d1508'),'hjul':('En hemsida där hjulet<br>monteras när du scrollar','#14171b'),'pizza':('En hemsida där pizzan<br>bakas när du scrollar','#f8f0e2'),'paket':('En hemsida där paketet<br>packas när du scrollar','#fbf3ea'),'kula':('En hemsida där discokulan<br>byggs när du scrollar','#f8ecd2')}[n]
 AL='right' if n=='klocka' else 'left';W,H=1080,1920;DUR,END=13.0,10.4
 st=cv2.imread(f'{n}_100.png').astype(np.float32);sh,sw=st.shape[:2]
 c=np.float32([[x*sw,y*sh] for x,y in json.load(open(f'{n}_c.json'))]);SW,SH=1280,800
@@ -28,6 +28,7 @@ with sync_playwright() as p:
         if n=='hjul':f=f*(1-SCR*k)+np.float32([206,209,212])*SCR*k
         if n=='pizza':f=f*(1-SCR*k*.75)+np.float32([22,34,14])*SCR*k*.75
         if n=='paket':f=f*(1-SCR*k*.7)+np.float32([40,14,36])*SCR*k*.7
+        if n=='kula':f=f*(1-SCR*k*.7)+np.float32([40,18,10])*SCR*k*.7
         al=A[...,3:]/255*k;f=f*(1-al)+A[...,:3]*al
         if t>END-.1:
             d=io((t-END+.1)/.4);bl=cv2.GaussianBlur(cv2.resize(f,(270,480)),(0,0),7*d+.01);f=f*(1-d)+cv2.resize(bl,(W,H))*d*.30+np.float32([12,10,9])*d

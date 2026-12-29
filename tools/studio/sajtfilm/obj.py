@@ -74,6 +74,16 @@ elif name=='hjul':  # vinterhjul monteras: fälg, däck, dubbar, muttrar
         yaw=-60+36*f; P.rotation_euler=(Matrix.Rotation(math.radians(-14+6*f),3,'X')@Matrix.Rotation(math.radians(yaw),3,'Z')@Matrix.Rotation(math.radians(90),3,'X')).to_euler()
         P.scale=((.9+.32*b+.06*f),)*3; P.location=(.05*(1-b),0,-.75*(1-b)-.13*(1-c)*b)
         out(s,i)
+elif name=='kula':  # discokula byggs: spegelbitar virvlar in band för band, guldlock, sedan snurr
+    import kula_ as KU
+    s=setup(); world((.1,.12,.2),1); KU.reflworld(.9)
+    area((-5,-4,5),(0,0,0),2.5,650,(1,.9,.75)); area((5,-2,2.5),(0,0,0),1.2,480,(.7,.8,1),4); area((0,5,4),(0,0,0),3,380,(1,.7,.85)); area((-1,-9,3.5),(0,0,0),4,260); area((3,-6,-3),(0,0,0),1.5,260,(1,.78,.45))
+    G=KU.build(); R,S=G['R'],G['S']; cam((0,-9.6,0),(0,0,0),88)
+    for i in frames:
+        u=i/(N-1); f=io(seg(u,.70,1)); sc=.82+.5*io(seg(u,.10,.75)); KU.pose(G,u,cl=.84/sc)
+        S.rotation_euler=(0,0,u*1.1+f*4.6); R.rotation_euler=(math.radians(16-6*f),0,0)
+        R.scale=(sc,)*3; R.location=(0,0,-.12*sc)
+        out(s,i)
 elif name=='hus':
     s=setup(); world((.8,.88,1),.55); S=sun((.75,.65,-.9),4,(1,.9,.76),.05); A=area((-5,-6,5),(0,0,1),5,260,(.9,.95,1))
     P=bpy.data.objects.new('P',None); bpy.context.collection.objects.link(P); con=noise(mat('con','#c9c6bf',.8),'#b9b6af','#d5d2cb',4); gr=noise(mat('gr','#6f8a4e',.95),'#55713a','#86a35e',9,8,0,(1,1,1),.8); jord=noise(mat('jo','#6a4b35',.95),'#51382a','#7b5940',6); wd=noise(mat('wd','#b17a48',.55),'#97622f','#c89058',2.5,8,.4,(14,14,1)); bk=mat('bk','#22252a',.6); vit=mat('vit','#f3f0ea',.7); gl=mat('gl','#a8c4cc',.05,.0,Transmission_Weight=.85,IOR=1.1); lmp=emit('lmp','#ffc070',0); lb=lmp.node_tree.nodes['Principled BSDF']; dck=noise(mat('dck','#a98058',.6),'#8c6640','#b98e62',2,6,.3,(1,16,1)); pine=mat('pine','#2f5a3c',.85); vat=mat('vat','#3fa3b5',.05,Coat_Weight=1)
